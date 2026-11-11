@@ -1,0 +1,27 @@
+@page
+@model DeletePersonalDataModel
+@{
+    ViewData["Title"] = L["Delete personal data"];
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h2 class="h4 mb-4">@L["Delete personal data"]</h2>
+<div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill"></i><div><strong>@L["Deleting this data will permanently remove your account, and this cannot be recovered."]</strong></div></div>
+<div class="row">
+    <form id="delete-user" method="post" class="col-md-8">
+        <partial name="_ErrorSummary" />
+        @if (Model.RequirePassword)
+        {
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+        </div>
+        }
+        <button class="btn btn-danger" type="submit"><i class="bi bi-trash"></i> @L["Delete data and close my account"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

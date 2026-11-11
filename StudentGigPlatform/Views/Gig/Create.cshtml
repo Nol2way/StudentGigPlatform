@@ -1,0 +1,101 @@
+@model CreateGigViewModel
+@{
+    ViewData["Title"] = L["Post a gig"];
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-compass"></i> @L["Gigs"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@L["Post a gig"]</li>
+    </ol>
+</nav>
+
+<div class="gs-page-title mb-4">
+    <div class="gs-icon-chip"><i class="bi bi-plus-circle"></i></div>
+    <div>
+        <h1 class="h3 mb-0">@L["Post a gig"]</h1>
+        <p class="text-muted mb-0">@L["Tell other students what you need help with."]</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control form-control-lg" placeholder="@L["e.g. Proofread my 5-page history essay"]" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Category" class="form-label">@L["Category"] <span class="text-muted fw-normal">(@L["optional"])</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                            <input asp-for="Category" class="form-control" list="category-suggestions" placeholder="@L["Tutoring, Design, Coding…"]" />
+                        </div>
+                        <datalist id="category-suggestions">
+                            @foreach (var c in new[] { "Tutoring", "Writing", "Design", "Coding", "Translation", "Video & Photo" })
+                            {
+                                <option value="@L[c]"></option>
+                            }
+                        </datalist>
+                        <span asp-validation-for="Category" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="7"
+                                  placeholder="@L["What needs doing, deadline, deliverables, anything the helper should know."]"></textarea>
+                        <div class="form-text">@L["At least 20 characters. Be specific — clear gigs get better applicants."]</div>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Reward" class="form-label"></label>
+                        <div class="input-group" style="max-width: 280px">
+                            <span class="input-group-text"><i class="bi bi-coin text-warning"></i></span>
+                            <input asp-for="Reward" class="form-control" type="number" min="1" max="@Model.AvailableCredits" />
+                            <span class="input-group-text">@L["credits"]</span>
+                        </div>
+                        <span asp-validation-for="Reward" class="text-danger small"></span>
+                    </div>
+
+                    <hr class="my-4 opacity-10" />
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-lock"></i> @L["Post gig & hold credits"]</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">@L["Cancel"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color:#fde68a">
+            <div class="card-body p-4">
+                <div class="small fw-semibold" style="color:#92400e">@L["Available balance"]</div>
+                <div class="gs-reward-amount mt-1" style="color:#78350f">@Model.AvailableCredits.ToString("N0") <small style="color:#92400e">@L["credits"]</small></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="h6 mb-3"><i class="bi bi-info-circle text-primary me-1"></i> @L["How escrow works"]</h2>
+                <ol class="list-unstyled d-grid gap-3 mb-0 small">
+                    <li class="d-flex gap-2"><span class="gs-icon-chip" style="width:28px;height:28px;font-size:.8rem;border-radius:8px">1</span><span>@L["The reward moves from your wallet into escrow right away."]</span></li>
+                    <li class="d-flex gap-2"><span class="gs-icon-chip" style="width:28px;height:28px;font-size:.8rem;border-radius:8px">2</span><span>@L["Pick a helper from the applicants and chat with them."]</span></li>
+                    <li class="d-flex gap-2"><span class="gs-icon-chip green" style="width:28px;height:28px;font-size:.8rem;border-radius:8px">3</span><span>@L["Mark the gig completed to pay the helper."]</span></li>
+                    <li class="d-flex gap-2"><span class="gs-icon-chip slate" style="width:28px;height:28px;font-size:.8rem;border-radius:8px"><i class="bi bi-arrow-counterclockwise"></i></span><span>@L["Cancel before accepting anyone and you get it all back."]</span></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

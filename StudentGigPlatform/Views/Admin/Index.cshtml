@@ -1,0 +1,141 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = L["Admin dashboard"];
+    var healthy = Model.IsMoneySupplyConsistent && Model.LedgerMismatches == 0;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="gs-page-title">
+        <div class="gs-icon-chip red"><i class="bi bi-shield-lock"></i></div>
+        <div>
+            <h1 class="h3 mb-0">@L["Admin dashboard"]</h1>
+            <p class="text-muted mb-0">@L["Platform health at a glance."]</p>
+        </div>
+    </div>
+    <span class="text-muted small"><i class="bi bi-clock-history"></i> @L["Updated"] @DateTime.UtcNow.ToString("dd MMM yyyy HH:mm") UTC</span>
+</div>
+
+@* ---------- Integrity panel: shows the escrow engine never creates or destroys credits ---------- *@
+<div class="gs-integrity @(healthy ? "ok" : "bad") mb-2">
+    <div class="d-flex align-items-center gap-3">
+        <div class="gs-icon-chip @(healthy ? "green" : "red")" style="background:#fff"><i class="bi @(healthy ? "bi-patch-check-fill" : "bi-exclamation-octagon-fill")"></i></div>
+        <div>
+            <div class="fw-bold">@L["Credit integrity:"] @(healthy ? L["OK"] : L["PROBLEM DETECTED"])</div>
+            <div class="small opacity-75">@L["Total credits are conserved: no credits are created or lost."]</div>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <span class="gs-equation">
+            @L["Wallets"] @Model.CreditsInWallets.ToString("N0") + @L["Escrow"] @Model.CreditsInEscrow.ToString("N0")
+            = @((Model.CreditsInWallets + Model.CreditsInEscrow).ToString("N0")) <span class="opacity-50">/</span> @L["Issued"] @Model.CreditsIssued.ToString("N0")
+        </span>
+        <span class="gs-equation">@L["Ledger mismatches:"] @Model.LedgerMismatches</span>
+    </div>
+</div>
+
+@{
+    var groups = new (string Title, (string Label, int Value, string Icon, string Chip)[] Tiles)[]
+    {
+        ("Activity", new[]
+        {
+            ("Users", Model.TotalUsers, "bi-people", ""),
+            ("Total gigs", Model.TotalGigs, "bi-briefcase", "violet"),
+            ("Applications", Model.TotalApplications, "bi-file-earmark-text", "sky"),
+            ("Chat messages", Model.TotalMessages, "bi-chat-dots", "slate"),
+        }),
+        ("Gigs by status", new[]
+        {
+            ("Open", Model.OpenGigs, "bi-door-open", "green"),
+            ("In progress", Model.InProgressGigs, "bi-arrow-repeat", ""),
+            ("Completed", Model.CompletedGigs, "bi-check2-circle", "slate"),
+            ("Cancelled", Model.CancelledGigs, "bi-x-circle", "red"),
+        }),
+        ("Credit economy", new[]
+        {
+            ("Credits in wallets", Model.CreditsInWallets, "bi-wallet2", "sky"),
+            ("Credits in escrow", Model.CreditsInEscrow, "bi-safe", "amber"),
+            ("Credits paid out", Model.CreditsPaidOut, "bi-cash-coin", "green"),
+            ("Admins", Model.TotalAdmins, "bi-person-badge", "red"),
+        }),
+    };
+}
+@foreach (var g in groups)
+{
+    <h2 class="gs-section-title">@L[g.Title]</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (var t in g.Tiles)
+        {
+            <div class="col">
+                <div class="card gs-stat">
+                    <div class="gs-icon-chip @t.Chip"><i class="bi @t.Icon"></i></div>
+                    <div>
+                        <div class="label">@L[t.Label]</div>
+                        <div class="value">@t.Value.ToString("N0")</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<div class="row g-4 mt-2">
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history text-primary me-1"></i> @L["Recent gigs"]</span>
+                <a asp-controller="Gig" asp-action="Index" class="small fw-semibold">@L["View all"] <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead><tr><th>#</th><th>@L["Title"]</th><th>@L["Requester"]</th><th class="text-end">@L["Reward"]</th><th>@L["Status"]</th><th>@L["Created (UTC)"]</th></tr></thead>
+                    <tbody>
+                    @if (Model.RecentGigs.Count == 0)
+                    {
+                        <tr><td colspan="6" class="text-muted text-center py-5">@L["No gigs yet."]</td></tr>
+                    }
+                    @foreach (var g in Model.RecentGigs)
+                    {
+                        <tr>
+                            <td class="text-muted small">@g.Id</td>
+                            <td><a asp-controller="Gig" asp-action="Details" asp-route-id="@g.Id">@g.Title</a></td>
+                            <td class="text-nowrap">@g.RequesterName</td>
+                            <td class="text-end"><span class="gs-reward"><i class="bi bi-coin"></i> @g.Reward.ToString("N0")</span></td>
+                            <td><partial name="_GigStatusBadge" model="g.Status" /></td>
+                            <td class="small text-muted text-nowrap">@g.CreatedAt.ToString("dd MMM yyyy HH:mm")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header"><i class="bi bi-trophy text-warning me-1"></i> @L["Top providers"]</div>
+            @if (Model.TopEarners.Count == 0)
+            {
+                <div class="text-muted text-center py-5 small">@L["No completed gigs yet."]</div>
+            }
+            else
+            {
+                <ol class="list-unstyled mb-0">
+                    @{ var rank = 0; }
+                    @foreach (var e in Model.TopEarners)
+                    {
+                        rank++;
+                        var medal = rank switch { 1 => "🥇", 2 => "🥈", 3 => "🥉", _ => rank.ToString() };
+                        <li class="d-flex align-items-center gap-3 px-3 py-3 border-bottom">
+                            <span class="text-center fw-bold text-muted" style="width:24px">@medal</span>
+                            <span class="gs-avatar">@(string.IsNullOrEmpty(e.Name) ? "?" : e.Name.Substring(0, 1))</span>
+                            <div class="flex-grow-1" style="min-width:0">
+                                <div class="fw-semibold text-truncate">@e.Name</div>
+                                <span class="small text-muted">@L[e.CompletedGigs == 1 ? "{0} gig completed" : "{0} gigs completed", e.CompletedGigs]</span>
+                            </div>
+                            <span class="gs-reward">@e.CreditsEarned.ToString("N0") @L["cr"]</span>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
+    </div>
+</div>

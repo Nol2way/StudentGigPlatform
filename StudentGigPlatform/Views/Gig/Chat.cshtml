@@ -1,0 +1,191 @@
+@model ChatViewModel
+@{
+    ViewData["Title"] = L["Chat"].Value + " · " + Model.GigTitle;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-compass"></i> @L["Gigs"]</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.GigId">#@Model.GigId</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@L["Chat"]</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-xl-9">
+        <div class="card chat-card">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
+                <div class="d-flex align-items-center gap-3" style="min-width:0">
+                    <a asp-action="Details" asp-route-id="@Model.GigId" class="btn btn-sm btn-outline-secondary px-2" title="@L["Back to gig"]" aria-label="@L["Back to gig"]">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <span class="gs-avatar lg alt">@(string.IsNullOrEmpty(Model.OtherPartyName) ? "?" : Model.OtherPartyName.Substring(0, 1))</span>
+                    <div style="min-width:0">
+                        <div class="fw-bold text-truncate">@Model.OtherPartyName</div>
+                        <div class="text-muted small fw-normal text-truncate"><i class="bi bi-briefcase"></i> @Model.GigTitle</div>
+                    </div>
+                </div>
+                <span id="connection-status" class="gs-status">@L["Connecting…"]</span>
+            </div>
+
+            @* Initial history is rendered server-side (works without JS); new messages are appended by SignalR. *@
+            <div id="message-list" class="chat-messages" aria-live="polite">
+                @if (Model.Messages.Count == 0)
+                {
+                    <div id="empty-hint" class="text-center text-muted my-5 py-4">
+                        <div class="gs-icon-chip mx-auto mb-3" style="width:56px;height:56px;font-size:1.5rem;border-radius:16px"><i class="bi bi-chat-heart"></i></div>
+                        <div class="fw-semibold text-body">@L["No messages yet"]</div>
+                        <div class="small">@L["Say hi 👋 and kick off the collaboration."]</div>
+                    </div>
+                }
+                @foreach (var m in Model.Messages)
+                {
+                    var mine = m.SenderId == Model.CurrentUserId;
+                    <div class="chat-row @(mine ? "mine" : "theirs")">
+                        <div class="chat-bubble">
+                            <div class="chat-meta">@(mine ? L["You"].Value : m.SenderName) · <time datetime="@m.SentAt.ToString("o")">@m.SentAt.ToString("HH:mm")</time></div>
+                            <div class="chat-text">@m.Content</div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="chat-composer">
+                @if (Model.IsReadOnly)
+                {
+                    <p class="text-muted small mb-0 text-center"><i class="bi bi-lock"></i> @L["This gig is completed. The chat is read-only."]</p>
+                }
+                else
+                {
+                    <form id="chat-form" class="d-flex gap-2" autocomplete="off">
+                        <input id="message-input" class="form-control" maxlength="@ChatMessage.MaxLength"
+                               placeholder="@L["Type a message…"]" aria-label="@L["Message"]" disabled />
+                        <button id="send-button" type="submit" class="btn btn-primary" disabled aria-label="@L["Send"]">
+                            <i class="bi bi-send-fill"></i><span class="d-none d-sm-inline">@L["Send"]</span>
+                        </button>
+                    </form>
+                    <div id="chat-error" class="text-danger small mt-2 ps-3" role="alert"></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+    <script>
+        (() => {
+            // Values from the server, JSON-encoded so they're safe inside a script block.
+            const gigId = @Model.GigId;
+            const currentUserId = @Json.Serialize(Model.CurrentUserId);
+            const readOnly = @Json.Serialize(Model.IsReadOnly);
+            // UI strings in the current language (Thai or English), JSON-encoded for safe use in JS.
+            const t = @Json.Serialize(new Dictionary<string, string>
+            {
+                ["you"] = L["You"],
+                ["live"] = L["Live"],
+                ["readOnly"] = L["Read-only"],
+                ["reconnecting"] = L["Reconnecting…"],
+                ["disconnected"] = L["Disconnected — refresh the page"],
+                ["failed"] = L["Connection failed — retrying…"],
+                ["sendFailed"] = L["Failed to send."]
+            });
+
+            const list = document.getElementById("message-list");
+            const status = document.getElementById("connection-status");
+            const form = document.getElementById("chat-form");
+            const input = document.getElementById("message-input");
+            const sendBtn = document.getElementById("send-button");
+            const errorBox = document.getElementById("chat-error");
+
+            const scrollToBottom = () => { list.scrollTop = list.scrollHeight; };
+
+            // The DB stores UTC; show times in the viewer's local time zone.
+            const toLocalTime = (iso) => new Date(iso.endsWith("Z") ? iso : iso + "Z")
+                .toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            list.querySelectorAll("time[datetime]").forEach(t => { t.textContent = toLocalTime(t.dateTime); });
+            scrollToBottom();
+
+            function setStatus(text, css, canSend) {
+                status.textContent = text;
+                status.className = "gs-status " + css;
+                if (input) { input.disabled = !canSend; sendBtn.disabled = !canSend; }
+            }
+
+            // Build DOM nodes with textContent (never innerHTML) so message text can't inject HTML/JS.
+            function appendMessage(msg) {
+                document.getElementById("empty-hint")?.remove();
+                const mine = msg.senderId === currentUserId;
+
+                const row = document.createElement("div");
+                row.className = "chat-row " + (mine ? "mine" : "theirs");
+                const bubble = document.createElement("div");
+                bubble.className = "chat-bubble";
+                const meta = document.createElement("div");
+                meta.className = "chat-meta";
+                meta.textContent = (mine ? t.you : msg.senderName) + " · " + toLocalTime(msg.sentAt);
+                const text = document.createElement("div");
+                text.className = "chat-text";
+                text.textContent = msg.content;
+
+                bubble.append(meta, text);
+                row.append(bubble);
+                list.append(row);
+                scrollToBottom();
+            }
+
+            // 1) Build the connection. The Identity auth cookie is sent automatically (same origin).
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/hubs/chat")
+                .withAutomaticReconnect()          // retries after 0s, 2s, 10s, 30s
+                .configureLogging(signalR.LogLevel.Warning)
+                .build();
+
+            // 2) Server -> client: a new message for this gig's group.
+            connection.on("ReceiveMessage", appendMessage);
+
+            // 3) Group membership is per-connection, so re-join after every reconnect.
+            connection.onreconnecting(() => setStatus(t.reconnecting, "warn", false));
+            connection.onreconnected(async () => {
+                await connection.invoke("JoinGig", gigId);
+                setStatus(readOnly ? t.readOnly : t.live, readOnly ? "" : "live", !readOnly);
+            });
+            connection.onclose(() => setStatus(t.disconnected, "error", false));
+
+            async function start() {
+                try {
+                    await connection.start();
+                    await connection.invoke("JoinGig", gigId);
+                    setStatus(readOnly ? t.readOnly : t.live, readOnly ? "" : "live", !readOnly);
+                    input?.focus();
+                } catch (err) {
+                    console.error(err);
+                    setStatus(t.failed, "error", false);
+                    setTimeout(start, 5000);
+                }
+            }
+
+            // 4) Client -> server: send via the hub; the server saves it and echoes it to the whole group.
+            form?.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const content = input.value.trim();
+                if (!content) return;
+
+                sendBtn.disabled = true;
+                errorBox.textContent = "";
+                try {
+                    await connection.invoke("SendMessage", gigId, content);
+                    input.value = "";
+                } catch (err) {
+                    // HubException messages arrive as "...HubException: <message>".
+                    errorBox.textContent = (err?.message || t.sendFailed).replace(/^.*HubException:\s*/, "");
+                } finally {
+                    sendBtn.disabled = connection.state !== signalR.HubConnectionState.Connected;
+                    input.focus();
+                }
+            });
+
+            start();
+        })();
+    </script>
+}

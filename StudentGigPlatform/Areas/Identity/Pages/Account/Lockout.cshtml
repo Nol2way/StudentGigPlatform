@@ -1,0 +1,15 @@
+@page
+@model LockoutModel
+@{
+    ViewData["Title"] = L["Locked out"];
+}
+
+<div class="gs-auth">
+    <div class="card">
+        <div class="card-body p-4 p-md-5">
+            <div class="gs-icon-chip red mb-3"><i class="bi bi-lock"></i></div>
+            <h1 class="h4 mb-2">@L["Locked out"]</h1>
+            <p class="text-muted mb-0">@L["This account has been locked out, please try again later."]</p>
+        </div>
+    </div>
+</div>

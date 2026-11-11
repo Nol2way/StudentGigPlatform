@@ -1,0 +1,16 @@
+@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = L["Confirm email"];
+}
+
+<div class="gs-auth">
+    <div class="card">
+        <div class="card-body p-4 p-md-5">
+            <div class="gs-icon-chip green mb-3"><i class="bi bi-envelope-check"></i></div>
+            <h1 class="h4 mb-2">@L["Confirm email"]</h1>
+            <partial name="_GsStatusMessage" model="Model.StatusMessage" />
+            <a asp-page="./Login" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> @L["Log in"]</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+@using System.Globalization
+@* Thai / English toggle. Posts to HomeController.SetLanguage, which stores the choice in a cookie
+   and sends the user back to the page they were on. *@
+@{
+    var current = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "th" ? "th" : "en";
+    var returnUrl = string.IsNullOrEmpty(Context.Request.Path) ? "/" : $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+<form asp-area="" asp-controller="Home" asp-action="SetLanguage" asp-route-returnUrl="@returnUrl" method="post"
+      class="gs-lang" role="group" aria-label="@L["Language"]">
+    <button type="submit" name="culture" value="th" class="@(current == "th" ? "active" : "")" aria-pressed="@(current == "th" ? "true" : "false")" title="ภาษาไทย">TH</button>
+    <button type="submit" name="culture" value="en" class="@(current == "en" ? "active" : "")" aria-pressed="@(current == "en" ? "true" : "false")" title="English">EN</button>
+</form>

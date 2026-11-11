@@ -1,0 +1,12 @@
+@* These pages override the views of ASP.NET Core Identity's built-in UI (same paths), so the text
+   can be translated. The page *logic* still comes from the Identity UI package: each page declares
+   the package's own page model (e.g. LoginModel) and Identity swaps in its implementation. *@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.Extensions.Localization
+@using StudentGigPlatform
+@using StudentGigPlatform.Models
+@using Microsoft.AspNetCore.Identity.UI.V5.Pages.Account.Internal
+@using Microsoft.AspNetCore.Identity.UI.V5.Pages.Account.Manage.Internal
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IStringLocalizer<SharedResource> L

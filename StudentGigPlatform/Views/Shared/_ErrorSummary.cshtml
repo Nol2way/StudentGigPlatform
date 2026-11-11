@@ -1,0 +1,17 @@
+@* Model-level errors (e.g. "Invalid login attempt." or Identity password rules), translated.
+   Replaces asp-validation-summary="ModelOnly", which prints messages as-is. *@
+@{
+    var errors = ViewData.ModelState.TryGetValue(string.Empty, out var entry) ? entry!.Errors : null;
+}
+@if (errors is { Count: > 0 })
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <ul class="mb-0 ps-3">
+            @foreach (var e in errors)
+            {
+                <li>@L[e.ErrorMessage]</li>
+            }
+        </ul>
+    </div>
+}

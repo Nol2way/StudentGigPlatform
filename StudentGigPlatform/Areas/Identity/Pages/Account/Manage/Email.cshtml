@@ -1,0 +1,39 @@
+@page
+@model EmailModel
+@{
+    ViewData["Title"] = L["Manage email"];
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<h2 class="h4 mb-4">@L["Manage email"]</h2>
+<partial name="_GsStatusMessage" model="Model.StatusMessage" />
+<div class="row">
+    <form id="email-form" method="post" class="col-md-8">
+        <partial name="_ErrorSummary" />
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">@L["Email"]</label>
+            @if (Model.IsEmailConfirmed)
+            {
+                <div class="input-group">
+                    <input asp-for="Email" class="form-control" disabled />
+                    <span class="input-group-text text-success fw-bold" title="@L["Verified"]"><i class="bi bi-check-lg"></i></span>
+                </div>
+            }
+            else
+            {
+                <input asp-for="Email" class="form-control" disabled />
+                <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link px-0">@L["Send verification email"]</button>
+            }
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.NewEmail" class="form-label"></label>
+            <input asp-for="Input.NewEmail" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Input.NewEmail" class="text-danger small"></span>
+        </div>
+        <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="btn btn-primary">@L["Change email"]</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

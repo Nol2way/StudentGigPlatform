@@ -1,0 +1,32 @@
+@page
+@model ResendEmailConfirmationModel
+@{
+    ViewData["Title"] = L["Resend email confirmation"];
+}
+
+<div class="gs-auth">
+    <div class="card">
+        <div class="card-body p-4 p-md-5">
+            <div class="gs-icon-chip  mb-3"><i class="bi bi-envelope-arrow-up"></i></div>
+            <h1 class="h4 mb-2">@L["Resend email confirmation"]</h1>
+            <p class="text-muted">@L["Enter your email to receive a new confirmation link."]</p>
+            <form method="post">
+                <partial name="_ErrorSummary" />
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    </div>
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-send"></i> @L["Resend"]</button>
+            </form>
+            <div class="mt-4 small"><a asp-page="./Login"><i class="bi bi-arrow-left"></i> @L["Back to log in"]</a></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,1095 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Thai translations for GigSwap. The resource name (key) is the original English text used in
+  the code (L["..."] in views, _L["..."] in services). English needs no .resx: a missing key
+  falls back to the key itself. {0}, {1}... are placeholders filled at runtime.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Toggle navigation" xml:space="preserve">
+    <value>เปิด/ปิดเมนู</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>สำรวจงาน</value>
+  </data>
+  <data name="Browse gigs" xml:space="preserve">
+    <value>สำรวจงาน</value>
+  </data>
+  <data name="My gigs" xml:space="preserve">
+    <value>งานของฉัน</value>
+  </data>
+  <data name="Post a gig" xml:space="preserve">
+    <value>โพสต์งาน</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Student Gig &amp; Skill Exchange" xml:space="preserve">
+    <value>แพลตฟอร์มแลกเปลี่ยนงานและทักษะของนักศึกษา</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>ความเป็นส่วนตัว</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>บัญชี</value>
+  </data>
+  <data name="Signed in as" xml:space="preserve">
+    <value>เข้าสู่ระบบในชื่อ</value>
+  </data>
+  <data name="Manage account" xml:space="preserve">
+    <value>จัดการบัญชี</value>
+  </data>
+  <data name="Log out" xml:space="preserve">
+    <value>ออกจากระบบ</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>เข้าสู่ระบบ</value>
+  </data>
+  <data name="Sign up" xml:space="preserve">
+    <value>สมัครสมาชิก</value>
+  </data>
+  <data name="Your spendable credits" xml:space="preserve">
+    <value>เครดิตที่ใช้ได้ของคุณ</value>
+  </data>
+  <data name="credits" xml:space="preserve">
+    <value>เครดิต</value>
+  </data>
+  <data name="cr" xml:space="preserve">
+    <value>เครดิต</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>เปิดรับสมัคร</value>
+  </data>
+  <data name="In progress" xml:space="preserve">
+    <value>กำลังดำเนินการ</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>ยกเลิกแล้ว</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>รอพิจารณา</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>ได้รับเลือก</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>ไม่ได้รับเลือก</value>
+  </data>
+  <data name="Your workspace" xml:space="preserve">
+    <value>พื้นที่ทำงานของคุณ</value>
+  </data>
+  <data name="Find a gig, lend a skill" xml:space="preserve">
+    <value>หางาน แบ่งปันทักษะ</value>
+  </data>
+  <data name="Gigs you posted or are working on." xml:space="preserve">
+    <value>งานที่คุณโพสต์หรือกำลังทำอยู่</value>
+  </data>
+  <data name="Open requests from students who need a hand — earn credits by helping out." xml:space="preserve">
+    <value>คำขอความช่วยเหลือจากเพื่อนนักศึกษา — ช่วยเหลือแล้วรับเครดิต</value>
+  </data>
+  <data name="Join for free" xml:space="preserve">
+    <value>สมัครฟรี</value>
+  </data>
+  <data name="Open gigs" xml:space="preserve">
+    <value>งานที่เปิดรับ</value>
+  </data>
+  <data name="Search by title, description or category (e.g. calculus, logo, Python)" xml:space="preserve">
+    <value>ค้นหาจากชื่องาน รายละเอียด หรือหมวดหมู่ (เช่น แคลคูลัส, โลโก้, Python)</value>
+  </data>
+  <data name="Search gigs" xml:space="preserve">
+    <value>ค้นหางาน</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="{0} result for" xml:space="preserve">
+    <value>พบ {0} รายการสำหรับ</value>
+  </data>
+  <data name="{0} results for" xml:space="preserve">
+    <value>พบ {0} รายการสำหรับ</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>ล้าง</value>
+  </data>
+  <data name="No matches found" xml:space="preserve">
+    <value>ไม่พบงานที่ตรงกัน</value>
+  </data>
+  <data name="No gigs here yet" xml:space="preserve">
+    <value>ยังไม่มีงานในตอนนี้</value>
+  </data>
+  <data name='Nothing matches "{0}". Try a different keyword.' xml:space="preserve">
+    <value>ไม่พบงานที่ตรงกับ "{0}" ลองใช้คำค้นอื่น</value>
+  </data>
+  <data name="When students post requests, they'll show up here." xml:space="preserve">
+    <value>เมื่อมีนักศึกษาโพสต์งาน งานจะแสดงที่นี่</value>
+  </data>
+  <data name="Be the first to post one" xml:space="preserve">
+    <value>เป็นคนแรกที่โพสต์งาน</value>
+  </data>
+  <data name="Yours" xml:space="preserve">
+    <value>ของคุณ</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>ค่าตอบแทน</value>
+  </data>
+  <data name="{0} applicant" xml:space="preserve">
+    <value>ผู้สมัคร {0} คน</value>
+  </data>
+  <data name="{0} applicants" xml:space="preserve">
+    <value>ผู้สมัคร {0} คน</value>
+  </data>
+  <data name="Gigs" xml:space="preserve">
+    <value>งาน</value>
+  </data>
+  <data name="Posted by" xml:space="preserve">
+    <value>โพสต์โดย</value>
+  </data>
+  <data name="Assigned to" xml:space="preserve">
+    <value>มอบหมายให้</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="Applications" xml:space="preserve">
+    <value>ใบสมัคร</value>
+  </data>
+  <data name="No one has applied yet. Check back soon!" xml:space="preserve">
+    <value>ยังไม่มีผู้สมัคร กลับมาดูใหม่เร็ว ๆ นี้!</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>รับสมัคร</value>
+  </data>
+  <data name="Held safely in escrow — released to the helper only when the gig is marked completed." xml:space="preserve">
+    <value>เครดิตถูกพักไว้อย่างปลอดภัย (Escrow) และจะโอนให้ผู้ช่วยเมื่องานถูกทำเครื่องหมายว่าเสร็จสิ้นเท่านั้น</value>
+  </data>
+  <data name="View chat history" xml:space="preserve">
+    <value>ดูประวัติแชท</value>
+  </data>
+  <data name="Open chat" xml:space="preserve">
+    <value>เปิดแชท</value>
+  </data>
+  <data name="Mark as completed and release {0} credits to the provider? This cannot be undone." xml:space="preserve">
+    <value>ยืนยันว่างานเสร็จสิ้นและโอน {0} เครดิตให้ผู้รับงานใช่ไหม? การดำเนินการนี้ย้อนกลับไม่ได้</value>
+  </data>
+  <data name="Cancel this gig and refund your credits?" xml:space="preserve">
+    <value>ยกเลิกงานนี้และคืนเครดิตให้คุณใช่ไหม?</value>
+  </data>
+  <data name="Mark completed &amp; pay" xml:space="preserve">
+    <value>ยืนยันงานเสร็จและจ่ายเครดิต</value>
+  </data>
+  <data name="Cancel gig &amp; refund" xml:space="preserve">
+    <value>ยกเลิกงานและขอคืนเครดิต</value>
+  </data>
+  <data name="Why you're a good fit, when you can deliver…" xml:space="preserve">
+    <value>ทำไมคุณจึงเหมาะกับงานนี้ ส่งงานได้เมื่อไหร่…</value>
+  </data>
+  <data name="Apply for this gig" xml:space="preserve">
+    <value>สมัครงานนี้</value>
+  </data>
+  <data name="You've applied. Waiting for the requester to decide." xml:space="preserve">
+    <value>คุณสมัครแล้ว กำลังรอผู้โพสต์งานพิจารณา</value>
+  </data>
+  <data name="Log in to apply" xml:space="preserve">
+    <value>เข้าสู่ระบบเพื่อสมัคร</value>
+  </data>
+  <data name="Message to the requester" xml:space="preserve">
+    <value>ข้อความถึงผู้โพสต์งาน</value>
+  </data>
+  <data name="Tell other students what you need help with." xml:space="preserve">
+    <value>บอกเพื่อนนักศึกษาว่าคุณต้องการความช่วยเหลือเรื่องอะไร</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>ชื่องาน</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>หมวดหมู่</value>
+  </data>
+  <data name="optional" xml:space="preserve">
+    <value>ไม่บังคับ</value>
+  </data>
+  <data name="Reward (credits)" xml:space="preserve">
+    <value>ค่าตอบแทน (เครดิต)</value>
+  </data>
+  <data name="e.g. Proofread my 5-page history essay" xml:space="preserve">
+    <value>เช่น ช่วยตรวจทานรายงานประวัติศาสตร์ 5 หน้า</value>
+  </data>
+  <data name="Tutoring, Design, Coding…" xml:space="preserve">
+    <value>ติวหนังสือ, ออกแบบ, เขียนโปรแกรม…</value>
+  </data>
+  <data name="Tutoring" xml:space="preserve">
+    <value>ติวหนังสือ</value>
+  </data>
+  <data name="Writing" xml:space="preserve">
+    <value>งานเขียน</value>
+  </data>
+  <data name="Design" xml:space="preserve">
+    <value>ออกแบบ</value>
+  </data>
+  <data name="Coding" xml:space="preserve">
+    <value>เขียนโปรแกรม</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>แปลภาษา</value>
+  </data>
+  <data name="Video &amp; Photo" xml:space="preserve">
+    <value>วิดีโอและภาพถ่าย</value>
+  </data>
+  <data name="What needs doing, deadline, deliverables, anything the helper should know." xml:space="preserve">
+    <value>ต้องทำอะไรบ้าง กำหนดส่ง สิ่งที่ต้องส่งมอบ และข้อมูลที่ผู้ช่วยควรรู้</value>
+  </data>
+  <data name="At least 20 characters. Be specific — clear gigs get better applicants." xml:space="preserve">
+    <value>อย่างน้อย 20 ตัวอักษร ยิ่งเขียนชัดเจน ยิ่งได้ผู้สมัครที่ดี</value>
+  </data>
+  <data name="Post gig &amp; hold credits" xml:space="preserve">
+    <value>โพสต์งานและพักเครดิตไว้</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Available balance" xml:space="preserve">
+    <value>ยอดเครดิตคงเหลือ</value>
+  </data>
+  <data name="How escrow works" xml:space="preserve">
+    <value>ระบบพักเครดิต (Escrow) ทำงานอย่างไร</value>
+  </data>
+  <data name="The reward moves from your wallet into escrow right away." xml:space="preserve">
+    <value>ค่าตอบแทนจะถูกย้ายจากกระเป๋าของคุณไปพักไว้ใน Escrow ทันที</value>
+  </data>
+  <data name="Pick a helper from the applicants and chat with them." xml:space="preserve">
+    <value>เลือกผู้ช่วยจากผู้สมัคร แล้วแชทคุยกันได้เลย</value>
+  </data>
+  <data name="Mark the gig completed to pay the helper." xml:space="preserve">
+    <value>ยืนยันว่างานเสร็จสิ้นเพื่อจ่ายเครดิตให้ผู้ช่วย</value>
+  </data>
+  <data name="Cancel before accepting anyone and you get it all back." xml:space="preserve">
+    <value>ยกเลิกก่อนรับผู้สมัคร จะได้รับเครดิตคืนทั้งหมด</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>กรุณากรอก{0}</value>
+  </data>
+  <data name="{0} must be between {2} and {1} characters." xml:space="preserve">
+    <value>{0}ต้องมีความยาว {2} ถึง {1} ตัวอักษร</value>
+  </data>
+  <data name="{0} must be at most {1} characters." xml:space="preserve">
+    <value>{0}ต้องไม่เกิน {1} ตัวอักษร</value>
+  </data>
+  <data name="Reward must be between 1 and 10,000 credits." xml:space="preserve">
+    <value>ค่าตอบแทนต้องอยู่ระหว่าง 1 ถึง 10,000 เครดิต</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>แชท</value>
+  </data>
+  <data name="Back to gig" xml:space="preserve">
+    <value>กลับไปที่งาน</value>
+  </data>
+  <data name="Connecting…" xml:space="preserve">
+    <value>กำลังเชื่อมต่อ…</value>
+  </data>
+  <data name="No messages yet" xml:space="preserve">
+    <value>ยังไม่มีข้อความ</value>
+  </data>
+  <data name="Say hi 👋 and kick off the collaboration." xml:space="preserve">
+    <value>ทักทายกันสักหน่อย 👋 แล้วเริ่มทำงานร่วมกันเลย</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>คุณ</value>
+  </data>
+  <data name="This gig is completed. The chat is read-only." xml:space="preserve">
+    <value>งานนี้เสร็จสิ้นแล้ว แชทนี้อ่านได้อย่างเดียว</value>
+  </data>
+  <data name="Type a message…" xml:space="preserve">
+    <value>พิมพ์ข้อความ…</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>ส่ง</value>
+  </data>
+  <data name="Live" xml:space="preserve">
+    <value>ออนไลน์</value>
+  </data>
+  <data name="Read-only" xml:space="preserve">
+    <value>อ่านอย่างเดียว</value>
+  </data>
+  <data name="Reconnecting…" xml:space="preserve">
+    <value>กำลังเชื่อมต่อใหม่…</value>
+  </data>
+  <data name="Disconnected — refresh the page" xml:space="preserve">
+    <value>การเชื่อมต่อหลุด — กรุณารีเฟรชหน้า</value>
+  </data>
+  <data name="Connection failed — retrying…" xml:space="preserve">
+    <value>เชื่อมต่อไม่สำเร็จ — กำลังลองใหม่…</value>
+  </data>
+  <data name="Failed to send." xml:space="preserve">
+    <value>ส่งข้อความไม่สำเร็จ</value>
+  </data>
+  <data name="Admin dashboard" xml:space="preserve">
+    <value>แดชบอร์ดผู้ดูแลระบบ</value>
+  </data>
+  <data name="Platform health at a glance." xml:space="preserve">
+    <value>ภาพรวมสถานะของแพลตฟอร์ม</value>
+  </data>
+  <data name="Updated" xml:space="preserve">
+    <value>อัปเดตเมื่อ</value>
+  </data>
+  <data name="Credit integrity:" xml:space="preserve">
+    <value>ความถูกต้องของเครดิต:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>ปกติ</value>
+  </data>
+  <data name="PROBLEM DETECTED" xml:space="preserve">
+    <value>พบปัญหา</value>
+  </data>
+  <data name="Total credits are conserved: no credits are created or lost." xml:space="preserve">
+    <value>เครดิตรวมคงที่: ไม่มีเครดิตถูกสร้างเพิ่มหรือสูญหาย</value>
+  </data>
+  <data name="Wallets" xml:space="preserve">
+    <value>กระเป๋าเงิน</value>
+  </data>
+  <data name="Escrow" xml:space="preserve">
+    <value>Escrow</value>
+  </data>
+  <data name="Issued" xml:space="preserve">
+    <value>ออกทั้งหมด</value>
+  </data>
+  <data name="Ledger mismatches:" xml:space="preserve">
+    <value>บัญชีไม่ตรงกัน:</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>กิจกรรม</value>
+  </data>
+  <data name="Gigs by status" xml:space="preserve">
+    <value>งานตามสถานะ</value>
+  </data>
+  <data name="Credit economy" xml:space="preserve">
+    <value>ระบบเครดิต</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="Total gigs" xml:space="preserve">
+    <value>งานทั้งหมด</value>
+  </data>
+  <data name="Chat messages" xml:space="preserve">
+    <value>ข้อความแชท</value>
+  </data>
+  <data name="Credits in wallets" xml:space="preserve">
+    <value>เครดิตในกระเป๋า</value>
+  </data>
+  <data name="Credits in escrow" xml:space="preserve">
+    <value>เครดิตที่พักไว้</value>
+  </data>
+  <data name="Credits paid out" xml:space="preserve">
+    <value>เครดิตที่จ่ายแล้ว</value>
+  </data>
+  <data name="Admins" xml:space="preserve">
+    <value>ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Recent gigs" xml:space="preserve">
+    <value>งานล่าสุด</value>
+  </data>
+  <data name="View all" xml:space="preserve">
+    <value>ดูทั้งหมด</value>
+  </data>
+  <data name="Requester" xml:space="preserve">
+    <value>ผู้โพสต์งาน</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="Created (UTC)" xml:space="preserve">
+    <value>สร้างเมื่อ (UTC)</value>
+  </data>
+  <data name="No gigs yet." xml:space="preserve">
+    <value>ยังไม่มีงาน</value>
+  </data>
+  <data name="Top providers" xml:space="preserve">
+    <value>ผู้รับงานยอดเยี่ยม</value>
+  </data>
+  <data name="No completed gigs yet." xml:space="preserve">
+    <value>ยังไม่มีงานที่เสร็จสิ้น</value>
+  </data>
+  <data name="{0} gig completed" xml:space="preserve">
+    <value>ทำงานเสร็จ {0} งาน</value>
+  </data>
+  <data name="{0} gigs completed" xml:space="preserve">
+    <value>ทำงานเสร็จ {0} งาน</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>ข้อผิดพลาด</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>เกิดข้อผิดพลาดบางอย่าง</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดระหว่างดำเนินการตามคำขอของคุณ</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>รหัสคำขอ:</value>
+  </data>
+  <data name="Back to gigs" xml:space="preserve">
+    <value>กลับไปหน้างาน</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>นโยบายความเป็นส่วนตัว</value>
+  </data>
+  <data name="Use this page to detail your site's privacy policy." xml:space="preserve">
+    <value>ใช้หน้านี้เพื่ออธิบายนโยบายความเป็นส่วนตัวของเว็บไซต์</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>ยินดีต้อนรับ</value>
+  </data>
+  <data name="Trade skills. Earn credits." xml:space="preserve">
+    <value>แลกเปลี่ยนทักษะ สะสมเครดิต</value>
+  </data>
+  <data name="GigSwap connects students who need a hand with students who can help — tutoring, design, coding and more, all paid safely through credit escrow." xml:space="preserve">
+    <value>GigSwap เชื่อมนักศึกษาที่ต้องการความช่วยเหลือกับนักศึกษาที่ช่วยได้ ทั้งติวหนังสือ ออกแบบ เขียนโปรแกรม และอื่น ๆ จ่ายค่าตอบแทนอย่างปลอดภัยด้วยระบบพักเครดิต</value>
+  </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>สร้างบัญชี</value>
+  </data>
+  <data name="Post a request" xml:space="preserve">
+    <value>โพสต์คำขอ</value>
+  </data>
+  <data name="Describe what you need and set a credit reward." xml:space="preserve">
+    <value>อธิบายสิ่งที่ต้องการและกำหนดค่าตอบแทนเป็นเครดิต</value>
+  </data>
+  <data name="Escrow keeps it fair" xml:space="preserve">
+    <value>Escrow ทำให้ยุติธรรม</value>
+  </data>
+  <data name="Credits are held safely until the work is done." xml:space="preserve">
+    <value>เครดิตจะถูกพักไว้อย่างปลอดภัยจนกว่างานจะเสร็จ</value>
+  </data>
+  <data name="Chat in real time" xml:space="preserve">
+    <value>แชทแบบเรียลไทม์</value>
+  </data>
+  <data name="Coordinate with your helper through live chat." xml:space="preserve">
+    <value>ประสานงานกับผู้ช่วยผ่านแชทสด</value>
+  </data>
+  <data name="Gig posted. {0} credits are held in escrow until the work is completed." xml:space="preserve">
+    <value>โพสต์งานแล้ว เครดิต {0} เครดิตถูกพักไว้ใน Escrow จนกว่างานจะเสร็จ</value>
+  </data>
+  <data name="Your message is too long (max 1000 characters)." xml:space="preserve">
+    <value>ข้อความยาวเกินไป (สูงสุด 1,000 ตัวอักษร)</value>
+  </data>
+  <data name="Application sent! You'll be able to chat once the requester accepts you." xml:space="preserve">
+    <value>ส่งใบสมัครแล้ว! คุณจะแชทได้เมื่อผู้โพสต์งานรับคุณ</value>
+  </data>
+  <data name="Applicant accepted. The chat is now open." xml:space="preserve">
+    <value>รับผู้สมัครแล้ว เปิดแชทได้เลย</value>
+  </data>
+  <data name="Gig completed. Credits have been released to the provider." xml:space="preserve">
+    <value>งานเสร็จสิ้น โอนเครดิตให้ผู้รับงานแล้ว</value>
+  </data>
+  <data name="Gig cancelled. Your credits have been refunded." xml:space="preserve">
+    <value>ยกเลิกงานแล้ว คืนเครดิตให้คุณเรียบร้อย</value>
+  </data>
+  <data name="Application not found." xml:space="preserve">
+    <value>ไม่พบใบสมัคร</value>
+  </data>
+  <data name="Gig not found." xml:space="preserve">
+    <value>ไม่พบงาน</value>
+  </data>
+  <data name="Message cannot be empty." xml:space="preserve">
+    <value>ข้อความต้องไม่ว่าง</value>
+  </data>
+  <data name="Message cannot exceed {0} characters." xml:space="preserve">
+    <value>ข้อความต้องไม่เกิน {0} ตัวอักษร</value>
+  </data>
+  <data name="Not authenticated." xml:space="preserve">
+    <value>ยังไม่ได้เข้าสู่ระบบ</value>
+  </data>
+  <data name="Only gigs that are in progress can be completed." xml:space="preserve">
+    <value>ยืนยันงานเสร็จได้เฉพาะงานที่กำลังดำเนินการเท่านั้น</value>
+  </data>
+  <data name="Only open gigs can be cancelled." xml:space="preserve">
+    <value>ยกเลิกได้เฉพาะงานที่ยังเปิดรับสมัครเท่านั้น</value>
+  </data>
+  <data name="Only the gig owner can accept applications." xml:space="preserve">
+    <value>เฉพาะเจ้าของงานเท่านั้นที่รับผู้สมัครได้</value>
+  </data>
+  <data name="Only the gig owner can cancel it." xml:space="preserve">
+    <value>เฉพาะเจ้าของงานเท่านั้นที่ยกเลิกงานได้</value>
+  </data>
+  <data name="Only the gig owner can mark it as completed." xml:space="preserve">
+    <value>เฉพาะเจ้าของงานเท่านั้นที่ยืนยันงานเสร็จได้</value>
+  </data>
+  <data name="This application is no longer pending." xml:space="preserve">
+    <value>ใบสมัครนี้ไม่อยู่ในสถานะรอพิจารณาแล้ว</value>
+  </data>
+  <data name="This chat is closed." xml:space="preserve">
+    <value>แชทนี้ปิดแล้ว</value>
+  </data>
+  <data name="This gig has already been completed." xml:space="preserve">
+    <value>งานนี้เสร็จสิ้นไปแล้ว</value>
+  </data>
+  <data name="This gig is no longer accepting applications." xml:space="preserve">
+    <value>งานนี้ไม่เปิดรับสมัครแล้ว</value>
+  </data>
+  <data name="This gig is no longer open." xml:space="preserve">
+    <value>งานนี้ไม่ได้เปิดรับสมัครแล้ว</value>
+  </data>
+  <data name="You can't apply to your own gig." xml:space="preserve">
+    <value>คุณไม่สามารถสมัครงานของตัวเองได้</value>
+  </data>
+  <data name="You don't have access to this chat." xml:space="preserve">
+    <value>คุณไม่มีสิทธิ์เข้าถึงแชทนี้</value>
+  </data>
+  <data name="You don't have enough credits to post a gig worth {0} credits." xml:space="preserve">
+    <value>เครดิตของคุณไม่พอสำหรับโพสต์งานมูลค่า {0} เครดิต</value>
+  </data>
+  <data name="You have already applied to this gig." xml:space="preserve">
+    <value>คุณสมัครงานนี้ไปแล้ว</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>ยินดีต้อนรับกลับมา</value>
+  </data>
+  <data name="Log in to continue to GigSwap." xml:space="preserve">
+    <value>เข้าสู่ระบบเพื่อใช้งาน GigSwap ต่อ</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>ลืมรหัสผ่าน?</value>
+  </data>
+  <data name="or use another service" xml:space="preserve">
+    <value>หรือใช้บริการอื่น</value>
+  </data>
+  <data name="Don't have an account?" xml:space="preserve">
+    <value>ยังไม่มีบัญชี?</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>มีบัญชีอยู่แล้ว?</value>
+  </data>
+  <data name="Resend email confirmation" xml:space="preserve">
+    <value>ส่งอีเมลยืนยันอีกครั้ง</value>
+  </data>
+  <data name="Create your account" xml:space="preserve">
+    <value>สร้างบัญชีของคุณ</value>
+  </data>
+  <data name="Join GigSwap and get starter credits to post your first gig." xml:space="preserve">
+    <value>สมัคร GigSwap รับเครดิตเริ่มต้นไว้โพสต์งานแรกของคุณ</value>
+  </data>
+  <data name="At least 8 characters, with upper- and lowercase letters, a digit and a symbol." xml:space="preserve">
+    <value>อย่างน้อย 8 ตัวอักษร มีตัวพิมพ์ใหญ่ ตัวพิมพ์เล็ก ตัวเลข และสัญลักษณ์</value>
+  </data>
+  <data name="Create account" xml:space="preserve">
+    <value>สร้างบัญชี</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>ลงทะเบียน</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>รหัสผ่าน</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>รหัส</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>ยืนยันรหัสผ่าน</value>
+  </data>
+  <data name="Remember me?" xml:space="preserve">
+    <value>จดจำฉันไว้</value>
+  </data>
+  <data name="Invalid login attempt." xml:space="preserve">
+    <value>อีเมลหรือรหัสผ่านไม่ถูกต้อง</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>ไม่มีสิทธิ์เข้าถึง</value>
+  </data>
+  <data name="You do not have access to this resource." xml:space="preserve">
+    <value>คุณไม่มีสิทธิ์เข้าถึงหน้านี้</value>
+  </data>
+  <data name="Locked out" xml:space="preserve">
+    <value>บัญชีถูกล็อก</value>
+  </data>
+  <data name="This account has been locked out, please try again later." xml:space="preserve">
+    <value>บัญชีนี้ถูกล็อกชั่วคราว กรุณาลองใหม่ภายหลัง</value>
+  </data>
+  <data name="Are you sure you want to log out?" xml:space="preserve">
+    <value>คุณต้องการออกจากระบบใช่ไหม?</value>
+  </data>
+  <data name="You have successfully logged out of the application." xml:space="preserve">
+    <value>คุณออกจากระบบเรียบร้อยแล้ว</value>
+  </data>
+  <data name="Enter your email and we'll send you a link to reset your password." xml:space="preserve">
+    <value>กรอกอีเมลของคุณ แล้วเราจะส่งลิงก์สำหรับตั้งรหัสผ่านใหม่ให้</value>
+  </data>
+  <data name="Send reset link" xml:space="preserve">
+    <value>ส่งลิงก์ตั้งรหัสผ่านใหม่</value>
+  </data>
+  <data name="Back to log in" xml:space="preserve">
+    <value>กลับไปหน้าเข้าสู่ระบบ</value>
+  </data>
+  <data name="Forgot password confirmation" xml:space="preserve">
+    <value>ยืนยันการขอรีเซ็ตรหัสผ่าน</value>
+  </data>
+  <data name="Please check your email to reset your password." xml:space="preserve">
+    <value>กรุณาตรวจสอบอีเมลเพื่อตั้งรหัสผ่านใหม่</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>ตั้งรหัสผ่านใหม่</value>
+  </data>
+  <data name="Choose a new password for your account." xml:space="preserve">
+    <value>เลือกรหัสผ่านใหม่สำหรับบัญชีของคุณ</value>
+  </data>
+  <data name="Reset password confirmation" xml:space="preserve">
+    <value>ตั้งรหัสผ่านใหม่สำเร็จ</value>
+  </data>
+  <data name="Your password has been reset." xml:space="preserve">
+    <value>ตั้งรหัสผ่านใหม่เรียบร้อยแล้ว</value>
+  </data>
+  <data name="Register confirmation" xml:space="preserve">
+    <value>ยืนยันการลงทะเบียน</value>
+  </data>
+  <data name="This app does not currently have a real email sender registered. Normally this would be emailed:" xml:space="preserve">
+    <value>ระบบนี้ยังไม่ได้ตั้งค่าการส่งอีเมลจริง ปกติลิงก์นี้จะถูกส่งทางอีเมล:</value>
+  </data>
+  <data name="Click here to confirm your account" xml:space="preserve">
+    <value>คลิกที่นี่เพื่อยืนยันบัญชี</value>
+  </data>
+  <data name="Please check your email to confirm your account." xml:space="preserve">
+    <value>กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชีของคุณ</value>
+  </data>
+  <data name="Confirm email" xml:space="preserve">
+    <value>ยืนยันอีเมล</value>
+  </data>
+  <data name="Confirm email change" xml:space="preserve">
+    <value>ยืนยันการเปลี่ยนอีเมล</value>
+  </data>
+  <data name="Enter your email to receive a new confirmation link." xml:space="preserve">
+    <value>กรอกอีเมลเพื่อรับลิงก์ยืนยันใหม่</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>ส่งอีกครั้ง</value>
+  </data>
+  <data name="Two-factor authentication" xml:space="preserve">
+    <value>การยืนยันตัวตนสองชั้น</value>
+  </data>
+  <data name="Your login is protected with an authenticator app. Enter your authenticator code below." xml:space="preserve">
+    <value>บัญชีของคุณป้องกันด้วยแอปยืนยันตัวตน กรุณากรอกรหัสจากแอปด้านล่าง</value>
+  </data>
+  <data name="Authenticator code" xml:space="preserve">
+    <value>รหัสจากแอปยืนยันตัวตน</value>
+  </data>
+  <data name="Remember this machine" xml:space="preserve">
+    <value>จดจำอุปกรณ์นี้</value>
+  </data>
+  <data name="Don't have access to your authenticator device?" xml:space="preserve">
+    <value>ไม่สามารถเข้าถึงอุปกรณ์ยืนยันตัวตนได้?</value>
+  </data>
+  <data name="Log in with a recovery code" xml:space="preserve">
+    <value>เข้าสู่ระบบด้วยรหัสกู้คืน</value>
+  </data>
+  <data name="Recovery code verification" xml:space="preserve">
+    <value>ยืนยันด้วยรหัสกู้คืน</value>
+  </data>
+  <data name="You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at log in or disable 2FA and log in again." xml:space="preserve">
+    <value>คุณกำลังเข้าสู่ระบบด้วยรหัสกู้คืน การเข้าสู่ระบบนี้จะไม่ถูกจดจำจนกว่าคุณจะใช้รหัสจากแอปยืนยันตัวตน หรือปิดการยืนยันสองชั้นแล้วเข้าสู่ระบบใหม่</value>
+  </data>
+  <data name="Recovery Code" xml:space="preserve">
+    <value>รหัสกู้คืน</value>
+  </data>
+  <data name="Associate your account" xml:space="preserve">
+    <value>เชื่อมโยงบัญชีของคุณ</value>
+  </data>
+  <data name="You've successfully authenticated with {0}. Please enter an email address for this site below and click Register to finish logging in." xml:space="preserve">
+    <value>คุณยืนยันตัวตนกับ {0} สำเร็จแล้ว กรุณากรอกอีเมลสำหรับเว็บไซต์นี้ แล้วกด ลงทะเบียน เพื่อเข้าสู่ระบบ</value>
+  </data>
+  <data name="Invalid authenticator code." xml:space="preserve">
+    <value>รหัสจากแอปยืนยันตัวตนไม่ถูกต้อง</value>
+  </data>
+  <data name="Invalid recovery code entered." xml:space="preserve">
+    <value>รหัสกู้คืนไม่ถูกต้อง</value>
+  </data>
+  <data name="Thank you for confirming your email." xml:space="preserve">
+    <value>ขอบคุณที่ยืนยันอีเมล</value>
+  </data>
+  <data name="Error confirming your email." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการยืนยันอีเมล</value>
+  </data>
+  <data name="Thank you for confirming your email change." xml:space="preserve">
+    <value>ขอบคุณที่ยืนยันการเปลี่ยนอีเมล</value>
+  </data>
+  <data name="Error changing email." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการเปลี่ยนอีเมล</value>
+  </data>
+  <data name="Error changing user name." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการเปลี่ยนชื่อผู้ใช้</value>
+  </data>
+  <data name="Error loading external login information." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการโหลดข้อมูลการเข้าสู่ระบบภายนอก</value>
+  </data>
+  <data name="Manage your account" xml:space="preserve">
+    <value>จัดการบัญชีของคุณ</value>
+  </data>
+  <data name="Change your account settings" xml:space="preserve">
+    <value>เปลี่ยนการตั้งค่าบัญชีของคุณ</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>โปรไฟล์</value>
+  </data>
+  <data name="External logins" xml:space="preserve">
+    <value>การเข้าสู่ระบบภายนอก</value>
+  </data>
+  <data name="Personal data" xml:space="preserve">
+    <value>ข้อมูลส่วนบุคคล</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>ชื่อผู้ใช้</value>
+  </data>
+  <data name="Phone number" xml:space="preserve">
+    <value>เบอร์โทรศัพท์</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Your profile has been updated" xml:space="preserve">
+    <value>อัปเดตโปรไฟล์เรียบร้อยแล้ว</value>
+  </data>
+  <data name="Unexpected error when trying to set phone number." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดที่ไม่คาดคิดขณะบันทึกเบอร์โทรศัพท์</value>
+  </data>
+  <data name="Manage email" xml:space="preserve">
+    <value>จัดการอีเมล</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>ยืนยันแล้ว</value>
+  </data>
+  <data name="Send verification email" xml:space="preserve">
+    <value>ส่งอีเมลยืนยัน</value>
+  </data>
+  <data name="New email" xml:space="preserve">
+    <value>อีเมลใหม่</value>
+  </data>
+  <data name="Change email" xml:space="preserve">
+    <value>เปลี่ยนอีเมล</value>
+  </data>
+  <data name="Confirmation link to change email sent. Please check your email." xml:space="preserve">
+    <value>ส่งลิงก์ยืนยันการเปลี่ยนอีเมลแล้ว กรุณาตรวจสอบอีเมลของคุณ</value>
+  </data>
+  <data name="Your email is unchanged." xml:space="preserve">
+    <value>อีเมลของคุณไม่มีการเปลี่ยนแปลง</value>
+  </data>
+  <data name="Verification email sent. Please check your email." xml:space="preserve">
+    <value>ส่งอีเมลยืนยันแล้ว กรุณาตรวจสอบอีเมลของคุณ</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>เปลี่ยนรหัสผ่าน</value>
+  </data>
+  <data name="Current password" xml:space="preserve">
+    <value>รหัสผ่านปัจจุบัน</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>รหัสผ่านใหม่</value>
+  </data>
+  <data name="Confirm new password" xml:space="preserve">
+    <value>ยืนยันรหัสผ่านใหม่</value>
+  </data>
+  <data name="Update password" xml:space="preserve">
+    <value>อัปเดตรหัสผ่าน</value>
+  </data>
+  <data name="Your password has been changed." xml:space="preserve">
+    <value>เปลี่ยนรหัสผ่านเรียบร้อยแล้ว</value>
+  </data>
+  <data name="Set password" xml:space="preserve">
+    <value>ตั้งรหัสผ่าน</value>
+  </data>
+  <data name="You do not have a local username/password for this site. Add a local account so you can log in without an external login." xml:space="preserve">
+    <value>คุณยังไม่มีชื่อผู้ใช้/รหัสผ่านสำหรับเว็บไซต์นี้ ตั้งรหัสผ่านเพื่อเข้าสู่ระบบได้โดยไม่ต้องใช้บริการภายนอก</value>
+  </data>
+  <data name="Your password has been set." xml:space="preserve">
+    <value>ตั้งรหัสผ่านเรียบร้อยแล้ว</value>
+  </data>
+  <data name="Your account contains personal data that you have given us. This page allows you to download or delete that data." xml:space="preserve">
+    <value>บัญชีของคุณมีข้อมูลส่วนบุคคลที่คุณให้ไว้ หน้านี้ให้คุณดาวน์โหลดหรือลบข้อมูลเหล่านั้นได้</value>
+  </data>
+  <data name="Deleting this data will permanently remove your account, and this cannot be recovered." xml:space="preserve">
+    <value>การลบข้อมูลนี้จะลบบัญชีของคุณอย่างถาวรและไม่สามารถกู้คืนได้</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>ลบ</value>
+  </data>
+  <data name="Delete personal data" xml:space="preserve">
+    <value>ลบข้อมูลส่วนบุคคล</value>
+  </data>
+  <data name="Delete data and close my account" xml:space="preserve">
+    <value>ลบข้อมูลและปิดบัญชีของฉัน</value>
+  </data>
+  <data name="Two-factor authentication (2FA)" xml:space="preserve">
+    <value>การยืนยันตัวตนสองชั้น (2FA)</value>
+  </data>
+  <data name="You have no recovery codes left." xml:space="preserve">
+    <value>คุณไม่มีรหัสกู้คืนเหลืออยู่แล้ว</value>
+  </data>
+  <data name="You must generate a new set of recovery codes before you can log in with a recovery code." xml:space="preserve">
+    <value>คุณต้องสร้างรหัสกู้คืนชุดใหม่ก่อนจึงจะเข้าสู่ระบบด้วยรหัสกู้คืนได้</value>
+  </data>
+  <data name="Generate a new set of recovery codes" xml:space="preserve">
+    <value>สร้างรหัสกู้คืนชุดใหม่</value>
+  </data>
+  <data name="You have {0} recovery codes left." xml:space="preserve">
+    <value>คุณมีรหัสกู้คืนเหลือ {0} รหัส</value>
+  </data>
+  <data name="You should generate a new set of recovery codes." xml:space="preserve">
+    <value>คุณควรสร้างรหัสกู้คืนชุดใหม่</value>
+  </data>
+  <data name="Forget this browser" xml:space="preserve">
+    <value>ลืมเบราว์เซอร์นี้</value>
+  </data>
+  <data name="Disable 2FA" xml:space="preserve">
+    <value>ปิด 2FA</value>
+  </data>
+  <data name="Reset recovery codes" xml:space="preserve">
+    <value>รีเซ็ตรหัสกู้คืน</value>
+  </data>
+  <data name="Two-factor authentication adds an extra layer of security: after your password, you also enter a code from an authenticator app." xml:space="preserve">
+    <value>การยืนยันตัวตนสองชั้นช่วยเพิ่มความปลอดภัย: หลังกรอกรหัสผ่าน คุณต้องกรอกรหัสจากแอปยืนยันตัวตนด้วย</value>
+  </data>
+  <data name="Authenticator app" xml:space="preserve">
+    <value>แอปยืนยันตัวตน</value>
+  </data>
+  <data name="Add authenticator app" xml:space="preserve">
+    <value>เพิ่มแอปยืนยันตัวตน</value>
+  </data>
+  <data name="Set up authenticator app" xml:space="preserve">
+    <value>ตั้งค่าแอปยืนยันตัวตน</value>
+  </data>
+  <data name="Reset authenticator app" xml:space="preserve">
+    <value>รีเซ็ตแอปยืนยันตัวตน</value>
+  </data>
+  <data name="The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code." xml:space="preserve">
+    <value>ระบบลืมเบราว์เซอร์นี้แล้ว เมื่อเข้าสู่ระบบจากเบราว์เซอร์นี้อีกครั้ง คุณจะต้องกรอกรหัส 2FA</value>
+  </data>
+  <data name="Configure authenticator app" xml:space="preserve">
+    <value>ตั้งค่าแอปยืนยันตัวตน</value>
+  </data>
+  <data name="To use an authenticator app go through the following steps:" xml:space="preserve">
+    <value>ทำตามขั้นตอนต่อไปนี้เพื่อใช้แอปยืนยันตัวตน:</value>
+  </data>
+  <data name="Download a two-factor authenticator app like Microsoft Authenticator or Google Authenticator." xml:space="preserve">
+    <value>ดาวน์โหลดแอปยืนยันตัวตน เช่น Microsoft Authenticator หรือ Google Authenticator</value>
+  </data>
+  <data name="Enter this key into your two factor authenticator app. Spaces and casing do not matter:" xml:space="preserve">
+    <value>กรอกคีย์นี้ในแอปยืนยันตัวตน (เว้นวรรคหรือตัวพิมพ์เล็ก/ใหญ่ไม่มีผล):</value>
+  </data>
+  <data name="Once you have entered the key, your two factor authentication app will provide you with a unique code. Enter the code in the confirmation box below." xml:space="preserve">
+    <value>เมื่อกรอกคีย์แล้ว แอปจะแสดงรหัสเฉพาะ ให้นำรหัสนั้นมากรอกในช่องยืนยันด้านล่าง</value>
+  </data>
+  <data name="Verification Code" xml:space="preserve">
+    <value>รหัสยืนยัน</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>ยืนยัน</value>
+  </data>
+  <data name="Verification code is invalid." xml:space="preserve">
+    <value>รหัสยืนยันไม่ถูกต้อง</value>
+  </data>
+  <data name="Your authenticator app has been verified." xml:space="preserve">
+    <value>ยืนยันแอปยืนยันตัวตนเรียบร้อยแล้ว</value>
+  </data>
+  <data name="Disable two-factor authentication (2FA)" xml:space="preserve">
+    <value>ปิดการยืนยันตัวตนสองชั้น (2FA)</value>
+  </data>
+  <data name="This action only disables 2FA." xml:space="preserve">
+    <value>การดำเนินการนี้เป็นการปิด 2FA เท่านั้น</value>
+  </data>
+  <data name="Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key used in an authenticator app you should reset your authenticator keys." xml:space="preserve">
+    <value>การปิด 2FA จะไม่เปลี่ยนคีย์ในแอปยืนยันตัวตน หากต้องการเปลี่ยนคีย์ ให้รีเซ็ตคีย์ยืนยันตัวตน</value>
+  </data>
+  <data name="2fa has been disabled. You can reenable 2fa when you setup an authenticator app" xml:space="preserve">
+    <value>ปิด 2FA แล้ว คุณเปิดใช้งานใหม่ได้เมื่อตั้งค่าแอปยืนยันตัวตน</value>
+  </data>
+  <data name="Generate two-factor authentication (2FA) recovery codes" xml:space="preserve">
+    <value>สร้างรหัสกู้คืนสำหรับ 2FA</value>
+  </data>
+  <data name="Put these codes in a safe place." xml:space="preserve">
+    <value>เก็บรหัสเหล่านี้ไว้ในที่ปลอดภัย</value>
+  </data>
+  <data name="If you lose your device and don't have the recovery codes you will lose access to your account." xml:space="preserve">
+    <value>หากคุณทำอุปกรณ์หายและไม่มีรหัสกู้คืน คุณจะไม่สามารถเข้าถึงบัญชีได้</value>
+  </data>
+  <data name="Generating new recovery codes does not change the keys used in authenticator apps." xml:space="preserve">
+    <value>การสร้างรหัสกู้คืนใหม่จะไม่เปลี่ยนคีย์ในแอปยืนยันตัวตน</value>
+  </data>
+  <data name="Generate recovery codes" xml:space="preserve">
+    <value>สร้างรหัสกู้คืน</value>
+  </data>
+  <data name="You have generated new recovery codes." xml:space="preserve">
+    <value>สร้างรหัสกู้คืนชุดใหม่แล้ว</value>
+  </data>
+  <data name="Recovery codes" xml:space="preserve">
+    <value>รหัสกู้คืน</value>
+  </data>
+  <data name="Reset authenticator key" xml:space="preserve">
+    <value>รีเซ็ตคีย์ยืนยันตัวตน</value>
+  </data>
+  <data name="If you reset your authenticator key your authenticator app will not work until you reconfigure it." xml:space="preserve">
+    <value>หากรีเซ็ตคีย์ แอปยืนยันตัวตนจะใช้งานไม่ได้จนกว่าคุณจะตั้งค่าใหม่</value>
+  </data>
+  <data name="This process disables 2FA until you verify your authenticator app. If you do not complete your authenticator app configuration you may lose access to your account." xml:space="preserve">
+    <value>ขั้นตอนนี้จะปิด 2FA จนกว่าคุณจะยืนยันแอปยืนยันตัวตน หากตั้งค่าไม่เสร็จ คุณอาจเข้าถึงบัญชีไม่ได้</value>
+  </data>
+  <data name="Your authenticator app key has been reset, you will need to configure your authenticator app using the new key." xml:space="preserve">
+    <value>รีเซ็ตคีย์ยืนยันตัวตนแล้ว คุณต้องตั้งค่าแอปยืนยันตัวตนด้วยคีย์ใหม่</value>
+  </data>
+  <data name="Manage your external logins" xml:space="preserve">
+    <value>จัดการการเข้าสู่ระบบภายนอก</value>
+  </data>
+  <data name="Registered logins" xml:space="preserve">
+    <value>บริการที่เชื่อมไว้</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>ลบออก</value>
+  </data>
+  <data name="Add another service to log in." xml:space="preserve">
+    <value>เพิ่มบริการอื่นสำหรับเข้าสู่ระบบ</value>
+  </data>
+  <data name="The external login was not removed." xml:space="preserve">
+    <value>ไม่สามารถลบการเข้าสู่ระบบภายนอกได้</value>
+  </data>
+  <data name="The external login was removed." xml:space="preserve">
+    <value>ลบการเข้าสู่ระบบภายนอกแล้ว</value>
+  </data>
+  <data name="The external login was not added. External logins can only be associated with one account." xml:space="preserve">
+    <value>ไม่สามารถเพิ่มการเข้าสู่ระบบภายนอกได้ เพราะเชื่อมได้กับบัญชีเดียวเท่านั้น</value>
+  </data>
+  <data name="The external login was added." xml:space="preserve">
+    <value>เพิ่มการเข้าสู่ระบบภายนอกแล้ว</value>
+  </data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve">
+    <value>{0}ไม่ใช่อีเมลที่ถูกต้อง</value>
+  </data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve">
+    <value>{0}ไม่ใช่เบอร์โทรศัพท์ที่ถูกต้อง</value>
+  </data>
+  <data name="'{0}' and '{1}' do not match." xml:space="preserve">
+    <value>{0}และ{1}ไม่ตรงกัน</value>
+  </data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve">
+    <value>{0}ต้องอยู่ระหว่าง {1} ถึง {2}</value>
+  </data>
+  <data name="The {0} must be at least {2} and at max {1} characters long." xml:space="preserve">
+    <value>{0}ต้องมีความยาว {2} ถึง {1} ตัวอักษร</value>
+  </data>
+  <data name="The password and confirmation password do not match." xml:space="preserve">
+    <value>รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน</value>
+  </data>
+  <data name="The new password and confirmation password do not match." xml:space="preserve">
+    <value>รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>กรุณากรอกค่า</value>
+  </data>
+  <data name="A value for the '{0}' parameter or property was not provided." xml:space="preserve">
+    <value>ไม่ได้ระบุค่าสำหรับ '{0}'</value>
+  </data>
+  <data name="A non-empty request body is required." xml:space="preserve">
+    <value>ต้องมีข้อมูลในคำขอ</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>ค่า '{0}' ไม่ถูกต้องสำหรับ{1}</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>ค่า '{0}' ไม่ถูกต้อง</value>
+  </data>
+  <data name="The supplied value is invalid for {0}." xml:space="preserve">
+    <value>ค่าที่ระบุไม่ถูกต้องสำหรับ{0}</value>
+  </data>
+  <data name="The supplied value is invalid." xml:space="preserve">
+    <value>ค่าที่ระบุไม่ถูกต้อง</value>
+  </data>
+  <data name="The value '{0}' is invalid." xml:space="preserve">
+    <value>ค่า '{0}' ไม่ถูกต้อง</value>
+  </data>
+  <data name="The field {0} must be a number." xml:space="preserve">
+    <value>{0}ต้องเป็นตัวเลข</value>
+  </data>
+  <data name="The field must be a number." xml:space="preserve">
+    <value>ช่องนี้ต้องเป็นตัวเลข</value>
+  </data>
+  <data name="An unknown failure has occurred." xml:space="preserve">
+    <value>เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ</value>
+  </data>
+  <data name="Optimistic concurrency failure, object has been modified." xml:space="preserve">
+    <value>ข้อมูลถูกแก้ไขโดยผู้อื่นแล้ว กรุณาลองใหม่</value>
+  </data>
+  <data name="Incorrect password." xml:space="preserve">
+    <value>รหัสผ่านไม่ถูกต้อง</value>
+  </data>
+  <data name="Invalid token." xml:space="preserve">
+    <value>โทเค็นไม่ถูกต้อง</value>
+  </data>
+  <data name="Recovery code redemption failed." xml:space="preserve">
+    <value>ใช้รหัสกู้คืนไม่สำเร็จ</value>
+  </data>
+  <data name="A user with this login already exists." xml:space="preserve">
+    <value>มีผู้ใช้ที่เชื่อมกับบัญชีนี้อยู่แล้ว</value>
+  </data>
+  <data name="Username '{0}' is invalid, can only contain letters or digits." xml:space="preserve">
+    <value>ชื่อผู้ใช้ '{0}' ไม่ถูกต้อง ใช้ได้เฉพาะตัวอักษรหรือตัวเลข</value>
+  </data>
+  <data name="Email '{0}' is invalid." xml:space="preserve">
+    <value>อีเมล '{0}' ไม่ถูกต้อง</value>
+  </data>
+  <data name="Username '{0}' is already taken." xml:space="preserve">
+    <value>ชื่อผู้ใช้ '{0}' ถูกใช้ไปแล้ว</value>
+  </data>
+  <data name="Email '{0}' is already taken." xml:space="preserve">
+    <value>อีเมล '{0}' ถูกใช้ไปแล้ว</value>
+  </data>
+  <data name="Role name '{0}' is invalid." xml:space="preserve">
+    <value>ชื่อบทบาท '{0}' ไม่ถูกต้อง</value>
+  </data>
+  <data name="Role name '{0}' is already taken." xml:space="preserve">
+    <value>ชื่อบทบาท '{0}' ถูกใช้ไปแล้ว</value>
+  </data>
+  <data name="User already has a password set." xml:space="preserve">
+    <value>ผู้ใช้นี้ตั้งรหัสผ่านไว้แล้ว</value>
+  </data>
+  <data name="Lockout is not enabled for this user." xml:space="preserve">
+    <value>ผู้ใช้นี้ไม่ได้เปิดใช้การล็อกบัญชี</value>
+  </data>
+  <data name="User already in role '{0}'." xml:space="preserve">
+    <value>ผู้ใช้อยู่ในบทบาท '{0}' แล้ว</value>
+  </data>
+  <data name="User is not in role '{0}'." xml:space="preserve">
+    <value>ผู้ใช้ไม่ได้อยู่ในบทบาท '{0}'</value>
+  </data>
+  <data name="Passwords must be at least {0} characters." xml:space="preserve">
+    <value>รหัสผ่านต้องมีอย่างน้อย {0} ตัวอักษร</value>
+  </data>
+  <data name="Passwords must use at least {0} different characters." xml:space="preserve">
+    <value>รหัสผ่านต้องมีตัวอักษรที่ไม่ซ้ำกันอย่างน้อย {0} ตัว</value>
+  </data>
+  <data name="Passwords must have at least one non alphanumeric character." xml:space="preserve">
+    <value>รหัสผ่านต้องมีสัญลักษณ์อย่างน้อย 1 ตัว (เช่น ! @ #)</value>
+  </data>
+  <data name="Passwords must have at least one digit ('0'-'9')." xml:space="preserve">
+    <value>รหัสผ่านต้องมีตัวเลขอย่างน้อย 1 ตัว ('0'-'9')</value>
+  </data>
+  <data name="Passwords must have at least one lowercase ('a'-'z')." xml:space="preserve">
+    <value>รหัสผ่านต้องมีตัวพิมพ์เล็กอย่างน้อย 1 ตัว ('a'-'z')</value>
+  </data>
+  <data name="Passwords must have at least one uppercase ('A'-'Z')." xml:space="preserve">
+    <value>รหัสผ่านต้องมีตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว ('A'-'Z')</value>
+  </data>
+</root>

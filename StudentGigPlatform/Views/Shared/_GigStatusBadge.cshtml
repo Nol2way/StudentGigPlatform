@@ -1,0 +1,13 @@
+@model GigStatus
+@{
+    var css = Model switch
+    {
+        GigStatus.Open => "gs-badge-open",
+        GigStatus.InProgress => "gs-badge-progress",
+        GigStatus.Completed => "gs-badge-done",
+        GigStatus.Cancelled => "gs-badge-cancel",
+        _ => "gs-badge-neutral"
+    };
+    var label = Model == GigStatus.InProgress ? "In progress" : Model.ToString();
+}
+<span class="gs-badge @css"><span class="dot"></span>@L[label]</span>

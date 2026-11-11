@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = L["Welcome"];
+}
+
+<section class="gs-hero text-center py-5 mb-5">
+    <div class="position-relative py-md-4" style="z-index:1">
+        <h1 class="display-5 fw-bold mb-3">@L["Trade skills. Earn credits."]</h1>
+        <p class="lead mx-auto mb-4" style="max-width: 640px">
+            @L["GigSwap connects students who need a hand with students who can help — tutoring, design, coding and more, all paid safely through credit escrow."]
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a asp-controller="Gig" asp-action="Index" class="btn btn-light btn-lg"><i class="bi bi-compass"></i> @L["Browse gigs"]</a>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg">@L["Create an account"]</a>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+        <div class="card h-100"><div class="card-body p-4">
+            <div class="gs-icon-chip mb-3"><i class="bi bi-megaphone"></i></div>
+            <h2 class="h5">@L["Post a request"]</h2>
+            <p class="text-muted mb-0">@L["Describe what you need and set a credit reward."]</p>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card h-100"><div class="card-body p-4">
+            <div class="gs-icon-chip amber mb-3"><i class="bi bi-safe"></i></div>
+            <h2 class="h5">@L["Escrow keeps it fair"]</h2>
+            <p class="text-muted mb-0">@L["Credits are held safely until the work is done."]</p>
+        </div></div>
+    </div>
+    <div class="col">
+        <div class="card h-100"><div class="card-body p-4">
+            <div class="gs-icon-chip green mb-3"><i class="bi bi-chat-dots"></i></div>
+            <h2 class="h5">@L["Chat in real time"]</h2>
+            <p class="text-muted mb-0">@L["Coordinate with your helper through live chat."]</p>
+        </div></div>
+    </div>
+</div>

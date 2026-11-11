@@ -1,0 +1,19 @@
+@page
+@model ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = L["Recovery codes"];
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<h2 class="h4 mb-4">@L["Recovery codes"]</h2>
+<partial name="_GsStatusMessage" model="Model.StatusMessage" />
+<div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill"></i><div>
+    <strong>@L["Put these codes in a safe place."]</strong>
+    <p class="mb-0">@L["If you lose your device and don't have the recovery codes you will lose access to your account."]</p>
+</div></div>
+<div class="row g-2" style="max-width: 420px">
+    @foreach (var code in Model.RecoveryCodes ?? Array.Empty<string>())
+    {
+        <div class="col-6"><code class="d-block text-center border rounded py-2 fs-6">@code</code></div>
+    }
+</div>

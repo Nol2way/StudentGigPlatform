@@ -1,0 +1,38 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = L["Error"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card text-center">
+            <div class="card-body p-5">
+                <div class="gs-icon-chip red mx-auto mb-3" style="width:64px;height:64px;font-size:1.75rem;border-radius:18px">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <h1 class="h3">@L["Something went wrong"]</h1>
+                <p class="text-muted">@L["An error occurred while processing your request."]</p>
+
+                @if (Model.ShowRequestId)
+                {
+                    <p class="small"><strong>@L["Request ID:"]</strong> <code>@Model.RequestId</code></p>
+                }
+
+                <a asp-controller="Gig" asp-action="Index" class="btn btn-primary mt-2"><i class="bi bi-house"></i> @L["Back to gigs"]</a>
+
+                <details class="text-start mt-4 small text-muted">
+                    <summary class="fw-semibold">Development mode</summary>
+                    <p class="mt-2">
+                        Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
+                    </p>
+                    <p class="mb-0">
+                        <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
+                        It can result in displaying sensitive information from exceptions to end users.
+                        For local debugging, set the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
+                        and restart the app.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>

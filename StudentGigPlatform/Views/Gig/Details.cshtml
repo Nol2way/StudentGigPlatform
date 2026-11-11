@@ -1,0 +1,170 @@
+@model GigDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    string Initial(string? s) => string.IsNullOrEmpty(s) ? "?" : s.Substring(0, 1);
+    // Strings used inside JavaScript confirm() dialogs must be JS-encoded, not just HTML-encoded.
+    var confirmComplete = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(
+        L["Mark as completed and release {0} credits to the provider? This cannot be undone.", Model.Reward]);
+    var confirmCancel = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Cancel this gig and refund your credits?"]);
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-compass"></i> @L["Gigs"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">#@Model.Id</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    @* ---------- Left: the gig itself ---------- *@
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <partial name="_GigStatusBadge" model="Model.Status" />
+                    @if (!string.IsNullOrEmpty(Model.Category))
+                    {
+                        <span class="gs-badge gs-badge-neutral"><i class="bi bi-tag"></i> @Model.Category</span>
+                    }
+                </div>
+                <h1 class="h2 mb-3">@Model.Title</h1>
+
+                <div class="gs-meta mb-4">
+                    <span><span class="gs-avatar sm">@Initial(Model.RequesterName)</span> @L["Posted by"] <strong class="text-body">@Model.RequesterName</strong></span>
+                    <span><i class="bi bi-calendar3"></i> @Model.CreatedAt.ToString("dd MMM yyyy HH:mm") UTC</span>
+                    @if (Model.ProviderName is not null)
+                    {
+                        <span><i class="bi bi-person-check"></i> @L["Assigned to"] <strong class="text-body">@Model.ProviderName</strong></span>
+                    }
+                </div>
+
+                <hr class="my-4 opacity-10" />
+                <h2 class="gs-section-title mt-0">@L["Description"]</h2>
+                @* white-space: pre-line keeps the author's line breaks; Razor HTML-encodes the text. *@
+                <div class="gs-prose">@Model.Description</div>
+            </div>
+        </div>
+
+        @* ---------- Requester: manage applications ---------- *@
+        @if (Model.IsRequester)
+        {
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-people me-1 text-primary"></i> @L["Applications"]</span>
+                    <span class="gs-badge gs-badge-progress">@Model.Applications.Count</span>
+                </div>
+                @if (Model.Applications.Count == 0)
+                {
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-hourglass-split fs-2 d-block mb-2 opacity-50"></i>
+                        @L["No one has applied yet. Check back soon!"]
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        @foreach (var app in Model.Applications)
+                        {
+                            <div class="gs-applicant">
+                                <div class="d-flex justify-content-between align-items-start gap-3">
+                                    <div class="d-flex gap-3 flex-grow-1 min-w-0">
+                                        <span class="gs-avatar teal">@Initial(app.ApplicantName)</span>
+                                        <div class="flex-grow-1" style="min-width:0">
+                                            <div class="fw-bold">@app.ApplicantName</div>
+                                            <div class="text-muted small"><i class="bi bi-clock"></i> @app.AppliedAt.ToString("dd MMM HH:mm") UTC</div>
+                                            @if (!string.IsNullOrEmpty(app.Message))
+                                            {
+                                                <div class="msg">@app.Message</div>
+                                            }
+                                        </div>
+                                    </div>
+                                    @if (app.Status == ApplicationStatus.Pending && Model.Status == GigStatus.Open)
+                                    {
+                                        <form asp-action="Accept" asp-route-id="@app.Id" method="post" class="flex-shrink-0">
+                                            <input type="hidden" name="gigId" value="@Model.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> @L["Accept"]</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        var appCss = app.Status switch
+                                        {
+                                            ApplicationStatus.Accepted => "gs-badge-open",
+                                            ApplicationStatus.Rejected => "gs-badge-done",
+                                            _ => "gs-badge-neutral"
+                                        };
+                                        <span class="gs-badge @appCss flex-shrink-0"><span class="dot"></span>@L[app.Status.ToString()]</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    @* ---------- Right: reward + actions ---------- *@
+    <div class="col-lg-4">
+        <div class="card gs-reward-card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-2 text-muted small fw-semibold mb-2">
+                    <span class="gs-icon-chip amber" style="width:32px;height:32px;font-size:1rem;border-radius:9px"><i class="bi bi-coin"></i></span>
+                    @L["Reward"]
+                </div>
+                <div class="gs-reward-amount mb-3">@Model.Reward.ToString("N0") <small>@L["credits"]</small></div>
+                <div class="gs-escrow-note mb-4">
+                    <i class="bi bi-shield-check"></i>
+                    <span>@L["Held safely in escrow — released to the helper only when the gig is marked completed."]</span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    @if (Model.CanChat)
+                    {
+                        <a asp-action="Chat" asp-route-id="@Model.Id" class="btn btn-primary">
+                            <i class="bi bi-chat-dots"></i> @(Model.Status == GigStatus.Completed ? L["View chat history"] : L["Open chat"])
+                        </a>
+                    }
+
+                    @if (Model.IsRequester && Model.Status == GigStatus.InProgress)
+                    {
+                        <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="d-grid"
+                              onsubmit="return confirm('@confirmComplete');">
+                            <button type="submit" class="btn btn-success"><i class="bi bi-check2-circle"></i> @L["Mark completed & pay"]</button>
+                        </form>
+                    }
+
+                    @if (Model.IsRequester && Model.Status == GigStatus.Open)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="d-grid"
+                              onsubmit="return confirm('@confirmCancel');">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-x-circle"></i> @L["Cancel gig & refund"]</button>
+                        </form>
+                    }
+                </div>
+
+                @if (Model.CanApply)
+                {
+                    <form asp-action="Apply" method="post" class="mt-1">
+                        <input type="hidden" asp-for="ApplyForm.GigId" />
+                        <div class="mb-3">
+                            <label asp-for="ApplyForm.Message" class="form-label"></label>
+                            <textarea asp-for="ApplyForm.Message" class="form-control" rows="4"
+                                      placeholder="@L["Why you're a good fit, when you can deliver…"]"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-send"></i> @L["Apply for this gig"]</button>
+                    </form>
+                }
+                else if (Model.HasApplied && !Model.IsProvider && Model.Status == GigStatus.Open)
+                {
+                    <div class="alert alert-info mb-0"><i class="bi bi-hourglass-split"></i><div>@L["You've applied. Waiting for the requester to decide."]</div></div>
+                }
+                else if (!User.Identity!.IsAuthenticated && Model.Status == GigStatus.Open)
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path"
+                       class="btn btn-outline-primary w-100"><i class="bi bi-box-arrow-in-right"></i> @L["Log in to apply"]</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

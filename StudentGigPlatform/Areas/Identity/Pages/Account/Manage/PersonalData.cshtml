@@ -1,0 +1,16 @@
+@page
+@model PersonalDataModel
+@{
+    ViewData["Title"] = L["Personal data"];
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<h2 class="h4 mb-4">@L["Personal data"]</h2>
+<p class="text-muted">@L["Your account contains personal data that you have given us. This page allows you to download or delete that data."]</p>
+<div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill"></i><div><strong>@L["Deleting this data will permanently remove your account, and this cannot be recovered."]</strong></div></div>
+<div class="d-flex flex-wrap gap-2">
+    <form id="download-data" asp-page="DownloadPersonalData" method="post">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-download"></i> @L["Download"]</button>
+    </form>
+    <a id="delete" asp-page="DeletePersonalData" class="btn btn-outline-danger"><i class="bi bi-trash"></i> @L["Delete"]</a>
+</div>

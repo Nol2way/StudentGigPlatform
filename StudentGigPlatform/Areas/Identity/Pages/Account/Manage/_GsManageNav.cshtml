@@ -1,0 +1,24 @@
+@inject SignInManager<User> SignInManager
+@{
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+    var items = new List<(string Page, string Text, string Icon, string Css, string? Aria)>
+    {
+        ("./Index", "Profile", "bi-person", ManageNavPages.IndexNavClass(ViewContext), ManageNavPages.IndexAriaCurrent(ViewContext)),
+        ("./Email", "Email", "bi-envelope", ManageNavPages.EmailNavClass(ViewContext), ManageNavPages.EmailAriaCurrent(ViewContext)),
+        ("./ChangePassword", "Password", "bi-lock", ManageNavPages.ChangePasswordNavClass(ViewContext), ManageNavPages.ChangePasswordAriaCurrent(ViewContext)),
+    };
+    if (hasExternalLogins)
+    {
+        items.Add(("./ExternalLogins", "External logins", "bi-link-45deg", ManageNavPages.ExternalLoginsNavClass(ViewContext), ManageNavPages.ExternalLoginsAriaCurrent(ViewContext)));
+    }
+    items.Add(("./TwoFactorAuthentication", "Two-factor authentication", "bi-shield-check", ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext), ManageNavPages.TwoFactorAuthenticationAriaCurrent(ViewContext)));
+    items.Add(("./PersonalData", "Personal data", "bi-database", ManageNavPages.PersonalDataNavClass(ViewContext), ManageNavPages.PersonalDataAriaCurrent(ViewContext)));
+}
+<ul class="nav flex-column gs-side-nav">
+    @foreach (var item in items)
+    {
+        <li class="nav-item">
+            <a class="nav-link @item.Css" aria-current="@item.Aria" asp-page="@item.Page"><i class="bi @item.Icon"></i> @L[item.Text]</a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,20 @@
+@page
+@model Microsoft.AspNetCore.Identity.UI.V5.Pages.Internal.ErrorModel
+@{
+    ViewData["Title"] = L["Error"];
+}
+
+<div class="gs-auth">
+    <div class="card text-center">
+        <div class="card-body p-5">
+            <div class="gs-icon-chip red mx-auto mb-3"><i class="bi bi-exclamation-triangle"></i></div>
+            <h1 class="h4">@L["Something went wrong"]</h1>
+            <p class="text-muted">@L["An error occurred while processing your request."]</p>
+            @if (Model.ShowRequestId)
+            {
+                <p class="small"><strong>@L["Request ID:"]</strong> <code>@Model.RequestId</code></p>
+            }
+            <a href="~/" class="btn btn-primary mt-2"><i class="bi bi-house"></i> @L["Back to gigs"]</a>
+        </div>
+    </div>
+</div>

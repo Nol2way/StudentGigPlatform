@@ -1,0 +1,38 @@
+@* Login/register links come from ASP.NET Core Identity's built-in UI (Razor Pages under /Identity). *@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var name = User.Identity.Name ?? "?";
+    <div class="d-flex align-items-center gap-2">
+        @await Component.InvokeAsync("CreditBalance")
+        <div class="dropdown">
+            <button class="gs-user-toggle dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Account"]">
+                <span class="gs-avatar sm">@name.Substring(0, 1)</span>
+                <span class="d-none d-lg-inline text-truncate" style="max-width: 160px">@name</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li class="px-3 py-2 small text-muted text-truncate" style="max-width: 240px">@L["Signed in as"]<br /><strong class="text-body">@name</strong></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                    <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="bi bi-person-gear"></i> @L["Manage account"]</a>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-area="" asp-controller="Gig" asp-action="Index" asp-route-scope="mine"><i class="bi bi-briefcase"></i> @L["My gigs"]</a>
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                    <form asp-area="Identity" asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Gig", new { area = "" })" method="post">
+                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right"></i> @L["Log out"]</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-sm btn-outline-secondary" asp-area="Identity" asp-page="/Account/Login">@L["Log in"]</a>
+        <a class="btn btn-sm btn-primary" asp-area="Identity" asp-page="/Account/Register">@L["Sign up"]</a>
+    </div>
+}

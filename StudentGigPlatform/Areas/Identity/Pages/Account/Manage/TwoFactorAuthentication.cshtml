@@ -1,0 +1,54 @@
+@page
+@model TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = L["Two-factor authentication (2FA)"];
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<h2 class="h4 mb-4">@L["Two-factor authentication (2FA)"]</h2>
+<partial name="_GsStatusMessage" model="Model.StatusMessage" />
+@if (Model.Is2faEnabled)
+{
+    if (Model.RecoveryCodesLeft == 0)
+    {
+        <div class="alert alert-danger"><i class="bi bi-exclamation-octagon-fill"></i><div>
+            <strong>@L["You have no recovery codes left."]</strong>
+            <p class="mb-0">@L["You must generate a new set of recovery codes before you can log in with a recovery code."] <a asp-page="./GenerateRecoveryCodes">@L["Generate a new set of recovery codes"]</a></p>
+        </div></div>
+    }
+    else if (Model.RecoveryCodesLeft <= 3)
+    {
+        <div class="alert alert-warning"><i class="bi bi-exclamation-triangle-fill"></i><div>
+            <strong>@L["You have {0} recovery codes left.", Model.RecoveryCodesLeft]</strong>
+            <p class="mb-0">@L["You should generate a new set of recovery codes."] <a asp-page="./GenerateRecoveryCodes">@L["Generate a new set of recovery codes"]</a></p>
+        </div></div>
+    }
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        @if (Model.IsMachineRemembered)
+        {
+            <form method="post">
+                <button type="submit" class="btn btn-outline-secondary">@L["Forget this browser"]</button>
+            </form>
+        }
+        <a asp-page="./Disable2fa" class="btn btn-outline-danger">@L["Disable 2FA"]</a>
+        <a asp-page="./GenerateRecoveryCodes" class="btn btn-outline-secondary">@L["Reset recovery codes"]</a>
+    </div>
+}
+else
+{
+    <p class="text-muted">@L["Two-factor authentication adds an extra layer of security: after your password, you also enter a code from an authenticator app."]</p>
+}
+
+<h3 class="h6 fw-bold mb-3">@L["Authenticator app"]</h3>
+<div class="d-flex flex-wrap gap-2">
+    @if (!Model.HasAuthenticator)
+    {
+        <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary"><i class="bi bi-plus-lg"></i> @L["Add authenticator app"]</a>
+    }
+    else
+    {
+        <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">@L["Set up authenticator app"]</a>
+        <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-outline-secondary">@L["Reset authenticator app"]</a>
+    }
+</div>

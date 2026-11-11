@@ -1,0 +1,120 @@
+﻿@using System.Globalization
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var isMineScope = string.Equals(Context.Request.Query["scope"], GigListViewModel.ScopeMine, StringComparison.OrdinalIgnoreCase);
+    string Active(bool on) => on ? "active" : "";
+    var browseActive = controller == "Gig" && action == "Index" && !isMineScope;
+    var mineActive = controller == "Gig" && action == "Index" && isMineScope;
+    var createActive = controller == "Gig" && action == "Create";
+    var adminActive = controller == "Admin";
+    var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "th" ? "th" : "en";
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>@ViewData["Title"] · GigSwap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StudentGigPlatform.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-md gs-navbar py-2">
+            <div class="container">
+                <a class="navbar-brand gs-brand" asp-area="" asp-controller="Gig" asp-action="Index">
+                    <span class="gs-brand-mark"><i class="bi bi-arrow-left-right"></i></span>
+                    Gig<span class="accent">Swap</span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="@L["Toggle navigation"]">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+                <div id="mainNav" class="navbar-collapse collapse justify-content-between">
+                    <ul class="navbar-nav ms-md-3 gap-md-1">
+                        <li class="nav-item">
+                            <a class="nav-link @Active(browseActive)" asp-area="" asp-controller="Gig" asp-action="Index">
+                                <i class="bi bi-compass"></i> @L["Browse"]
+                            </a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @Active(mineActive)" asp-area="" asp-controller="Gig" asp-action="Index" asp-route-scope="mine">
+                                    <i class="bi bi-briefcase"></i> @L["My gigs"]
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @Active(createActive)" asp-area="" asp-controller="Gig" asp-action="Create">
+                                    <i class="bi bi-plus-circle"></i> @L["Post a gig"]
+                                </a>
+                            </li>
+                        }
+                        @* Hiding the link is cosmetic only; AdminController's [Authorize(Roles)] is the real guard. *@
+                        @if (User.IsInRole(AppRoles.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link gs-admin-link @Active(adminActive)" asp-area="" asp-controller="Admin" asp-action="Index">
+                                    <i class="bi bi-shield-lock"></i> @L["Admin"]
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-md-0">
+                        <partial name="_LanguageSwitcher" />
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1 py-4 py-md-5">
+        <div class="container">
+            @* Flash messages set by controllers via TempData (Post/Redirect/Get) *@
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success alert-dismissible fade show gs-flash" role="alert">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <div>@success</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
+                </div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger alert-dismissible fade show gs-flash" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <div>@error</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@L["Close"]"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="gs-footer py-4">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="gs-brand-mark" style="width:24px;height:24px;border-radius:7px;font-size:.75rem"><i class="bi bi-arrow-left-right"></i></span>
+                <span>&copy; @DateTime.UtcNow.Year GigSwap · @L["Student Gig & Skill Exchange"]</span>
+            </div>
+            <div class="d-flex gap-3">
+                <a asp-area="" asp-controller="Gig" asp-action="Index">@L["Browse gigs"]</a>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">@L["Privacy"]</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

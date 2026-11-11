@@ -1,0 +1,4 @@
+﻿/* Global styles live in wwwroot/css/site.css (the GigSwap design system). */
+a.navbar-brand {
+  white-space: nowrap;
+}
