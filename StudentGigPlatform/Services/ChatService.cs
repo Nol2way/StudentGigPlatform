@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Localization;
 using StudentGigPlatform.Models;
 using StudentGigPlatform.ViewModels;
 
@@ -11,12 +10,10 @@ public class ChatService : IChatService
     private const int HistoryLimit = 200;
 
     private readonly ApplicationDbContext _db;
-    private readonly IStringLocalizer<SharedResource> _L;
 
-    public ChatService(ApplicationDbContext db, IStringLocalizer<SharedResource> localizer)
+    public ChatService(ApplicationDbContext db)
     {
         _db = db;
-        _L = localizer;
     }
 
     public Task<bool> CanAccessChatAsync(int gigId, string userId, CancellationToken ct = default) =>
@@ -64,16 +61,16 @@ public class ChatService : IChatService
     {
         content = content?.Trim() ?? string.Empty;
         if (content.Length == 0)
-            return ServiceResult<ChatMessageViewModel>.Fail(_L["Message cannot be empty."]);
+            return ServiceResult<ChatMessageViewModel>.Fail("Message cannot be empty.");
         if (content.Length > ChatMessage.MaxLength)
-            return ServiceResult<ChatMessageViewModel>.Fail(_L["Message cannot exceed {0} characters.", ChatMessage.MaxLength]);
+            return ServiceResult<ChatMessageViewModel>.Fail("Message cannot exceed {0} characters.", ChatMessage.MaxLength);
 
         // Sending is only allowed while the gig is actually in progress.
         var allowed = await _db.Gigs.AnyAsync(g => g.Id == gigId
                                                   && g.Status == GigStatus.InProgress
                                                   && (g.RequesterId == senderId || g.ProviderId == senderId), ct);
         if (!allowed)
-            return ServiceResult<ChatMessageViewModel>.Fail(_L["This chat is closed."]);
+            return ServiceResult<ChatMessageViewModel>.Fail("This chat is closed.");
 
         var message = new ChatMessage { GigId = gigId, SenderId = senderId, Content = content, SentAt = DateTime.UtcNow };
         _db.ChatMessages.Add(message);

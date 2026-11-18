@@ -180,11 +180,11 @@
   <data name="Open chat" xml:space="preserve">
     <value>เปิดแชท</value>
   </data>
-  <data name="Mark as completed and release {0} credits to the provider? This cannot be undone." xml:space="preserve">
-    <value>ยืนยันว่างานเสร็จสิ้นและโอน {0} เครดิตให้ผู้รับงานใช่ไหม? การดำเนินการนี้ย้อนกลับไม่ได้</value>
+  <data name="Mark as completed and release {0} {1} to the provider? This cannot be undone." xml:space="preserve">
+    <value>ยืนยันว่างานเสร็จสิ้นและโอน {0} {1} ให้ผู้รับงานใช่ไหม? การดำเนินการนี้ย้อนกลับไม่ได้</value>
   </data>
-  <data name="Cancel this gig and refund your credits?" xml:space="preserve">
-    <value>ยกเลิกงานนี้และคืนเครดิตให้คุณใช่ไหม?</value>
+  <data name="Cancel this gig and get the reward refunded?" xml:space="preserve">
+    <value>ยกเลิกงานนี้และรับค่าตอบแทนคืนใช่ไหม?</value>
   </data>
   <data name="Mark completed &amp; pay" xml:space="preserve">
     <value>ยืนยันงานเสร็จและจ่ายเครดิต</value>
@@ -218,9 +218,6 @@
   </data>
   <data name="optional" xml:space="preserve">
     <value>ไม่บังคับ</value>
-  </data>
-  <data name="Reward (credits)" xml:space="preserve">
-    <value>ค่าตอบแทน (เครดิต)</value>
   </data>
   <data name="e.g. Proofread my 5-page history essay" xml:space="preserve">
     <value>เช่น ช่วยตรวจทานรายงานประวัติศาสตร์ 5 หน้า</value>
@@ -480,8 +477,8 @@
   <data name="Coordinate with your helper through live chat." xml:space="preserve">
     <value>ประสานงานกับผู้ช่วยผ่านแชทสด</value>
   </data>
-  <data name="Gig posted. {0} credits are held in escrow until the work is completed." xml:space="preserve">
-    <value>โพสต์งานแล้ว เครดิต {0} เครดิตถูกพักไว้ใน Escrow จนกว่างานจะเสร็จ</value>
+  <data name="Gig posted. {0} {1} are held in escrow until the work is completed." xml:space="preserve">
+    <value>โพสต์งานแล้ว {0} {1} ถูกพักไว้ใน Escrow จนกว่างานจะเสร็จ</value>
   </data>
   <data name="Your message is too long (max 1000 characters)." xml:space="preserve">
     <value>ข้อความยาวเกินไป (สูงสุด 1,000 ตัวอักษร)</value>
@@ -492,11 +489,11 @@
   <data name="Applicant accepted. The chat is now open." xml:space="preserve">
     <value>รับผู้สมัครแล้ว เปิดแชทได้เลย</value>
   </data>
-  <data name="Gig completed. Credits have been released to the provider." xml:space="preserve">
-    <value>งานเสร็จสิ้น โอนเครดิตให้ผู้รับงานแล้ว</value>
+  <data name="Gig completed. The reward has been released to the provider." xml:space="preserve">
+    <value>งานเสร็จสิ้น โอนค่าตอบแทนให้ผู้รับงานแล้ว</value>
   </data>
-  <data name="Gig cancelled. Your credits have been refunded." xml:space="preserve">
-    <value>ยกเลิกงานแล้ว คืนเครดิตให้คุณเรียบร้อย</value>
+  <data name="Gig cancelled. The reward has been refunded to you." xml:space="preserve">
+    <value>ยกเลิกงานแล้ว คืนค่าตอบแทนให้คุณเรียบร้อย</value>
   </data>
   <data name="Application not found." xml:space="preserve">
     <value>ไม่พบใบสมัคร</value>
@@ -1091,5 +1088,299 @@
   </data>
   <data name="Passwords must have at least one uppercase ('A'-'Z')." xml:space="preserve">
     <value>รหัสผ่านต้องมีตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว ('A'-'Z')</value>
+  </data>
+  <data name="Only the assigned provider can withdraw from this gig." xml:space="preserve">
+    <value>เฉพาะผู้รับงานที่ได้รับมอบหมายเท่านั้นที่ถอนตัวจากงานนี้ได้</value>
+  </data>
+  <data name="This gig is no longer in progress." xml:space="preserve">
+    <value>งานนี้ไม่ได้อยู่ระหว่างดำเนินการแล้ว</value>
+  </data>
+  <data name="You can't resolve a gig you are part of. Ask another admin." xml:space="preserve">
+    <value>คุณตัดสินงานที่ตัวเองมีส่วนเกี่ยวข้องไม่ได้ กรุณาให้ผู้ดูแลระบบคนอื่นดำเนินการ</value>
+  </data>
+  <data name="You withdrew from this gig. The reward was refunded to the requester." xml:space="preserve">
+    <value>คุณถอนตัวจากงานนี้แล้ว คืนค่าตอบแทนให้ผู้โพสต์งานเรียบร้อย</value>
+  </data>
+  <data name="Gig #{0} resolved: credits released to the provider." xml:space="preserve">
+    <value>ตัดสินงาน #{0} แล้ว: โอนเครดิตให้ผู้รับงาน</value>
+  </data>
+  <data name="Gig #{0} resolved: credits refunded to the requester." xml:space="preserve">
+    <value>ตัดสินงาน #{0} แล้ว: คืนเครดิตให้ผู้โพสต์งาน</value>
+  </data>
+  <data name="Gigs in progress (escrow locked)" xml:space="preserve">
+    <value>งานที่กำลังดำเนินการ (เครดิตถูกพักใน Escrow)</value>
+  </data>
+  <data name="Provider" xml:space="preserve">
+    <value>ผู้รับงาน</value>
+  </data>
+  <data name="Accepted (UTC)" xml:space="preserve">
+    <value>รับงานเมื่อ (UTC)</value>
+  </data>
+  <data name="Resolve" xml:space="preserve">
+    <value>ตัดสิน</value>
+  </data>
+  <data name="No gigs are in progress." xml:space="preserve">
+    <value>ไม่มีงานที่กำลังดำเนินการ</value>
+  </data>
+  <data name="Pay provider" xml:space="preserve">
+    <value>จ่ายให้ผู้รับงาน</value>
+  </data>
+  <data name="Refund requester" xml:space="preserve">
+    <value>คืนเครดิตให้ผู้โพสต์งาน</value>
+  </data>
+  <data name="Release the escrowed credits to the provider? This cannot be undone." xml:space="preserve">
+    <value>โอนเครดิตที่พักไว้ให้ผู้รับงานใช่หรือไม่? การกระทำนี้ย้อนกลับไม่ได้</value>
+  </data>
+  <data name="Cancel this gig and refund the requester? This cannot be undone." xml:space="preserve">
+    <value>ยกเลิกงานนี้และคืนเครดิตให้ผู้โพสต์งานใช่หรือไม่? การกระทำนี้ย้อนกลับไม่ได้</value>
+  </data>
+  <data name="Withdraw from this gig? The {0} {1} go back to the requester and you will not be paid." xml:space="preserve">
+    <value>ถอนตัวจากงานนี้ใช่หรือไม่? {0} {1} จะถูกคืนให้ผู้โพสต์งาน และคุณจะไม่ได้รับค่าตอบแทน</value>
+  </data>
+  <data name="Withdraw from this gig" xml:space="preserve">
+    <value>ถอนตัวจากงานนี้</value>
+  </data>
+  <data name="Only these email domains can be used: {0}." xml:space="preserve">
+    <value>ใช้ได้เฉพาะอีเมลจากโดเมนต่อไปนี้: {0}</value>
+  </data>
+  <data name="This account has gig or credit history, so it can't be deleted. Please contact an administrator." xml:space="preserve">
+    <value>บัญชีนี้มีประวัติงานหรือเครดิต จึงลบไม่ได้ กรุณาติดต่อผู้ดูแลระบบ</value>
+  </data>
+  <data name="Amount must be between 1 and 10,000 credits." xml:space="preserve">
+    <value>จำนวนต้องอยู่ระหว่าง 1 ถึง 10,000 เครดิต</value>
+  </data>
+  <data name="No user with the email '{0}' was found." xml:space="preserve">
+    <value>ไม่พบผู้ใช้ที่ใช้อีเมล '{0}'</value>
+  </data>
+  <data name="This user's balance is too high to receive more credits." xml:space="preserve">
+    <value>ยอดเครดิตของผู้ใช้นี้สูงเกินกว่าจะรับเพิ่มได้</value>
+  </data>
+  <data name="Granted {0} credits to {1}." xml:space="preserve">
+    <value>เติม {0} เครดิตให้ {1} แล้ว</value>
+  </data>
+  <data name="Grant credits" xml:space="preserve">
+    <value>เติมเครดิต</value>
+  </data>
+  <data name="Student's email" xml:space="preserve">
+    <value>อีเมลของนักศึกษา</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>จำนวน</value>
+  </data>
+  <data name="New accounts start with 0 credits. Every grant is recorded in the ledger and counts as issued credits." xml:space="preserve">
+    <value>บัญชีใหม่เริ่มต้นที่ 0 เครดิต การเติมทุกครั้งถูกบันทึกในบัญชีแยกประเภท (ledger) และนับเป็นเครดิตที่ออกให้</value>
+  </data>
+  <data name="Join GigSwap to earn credits by helping other students, and post gigs of your own." xml:space="preserve">
+    <value>เข้าร่วม GigSwap เพื่อรับเครดิตจากการช่วยเหลือเพื่อนนักศึกษา และโพสต์งานของคุณเอง</value>
+  </data>
+  <data name="You have no credits yet. Earn credits by completing gigs for other students, or ask an administrator for a top-up." xml:space="preserve">
+    <value>คุณยังไม่มีเครดิต รับเครดิตได้จากการทำงานให้เพื่อนนักศึกษา หรือขอให้ผู้ดูแลระบบเติมให้</value>
+  </data>
+  <data name="This form has expired. Please submit it again." xml:space="preserve">
+    <value>แบบฟอร์มนี้หมดอายุแล้ว กรุณาส่งอีกครั้ง</value>
+  </data>
+  <data name="This form was already submitted. Check your gigs below before posting again." xml:space="preserve">
+    <value>แบบฟอร์มนี้ถูกส่งไปแล้ว กรุณาตรวจสอบงานของคุณด้านล่างก่อนโพสต์อีกครั้ง</value>
+  </data>
+  <data name="My wallet" xml:space="preserve">
+    <value>กระเป๋าเงินของฉัน</value>
+  </data>
+  <data name="Wallet" xml:space="preserve">
+    <value>กระเป๋าเงิน</value>
+  </data>
+  <data name="Test Money" xml:space="preserve">
+    <value>เงินทดสอบ</value>
+  </data>
+  <data name="For testing only" xml:space="preserve">
+    <value>สำหรับทดสอบเท่านั้น</value>
+  </data>
+  <data name="THB (test)" xml:space="preserve">
+    <value>บาท (ทดสอบ)</value>
+  </data>
+  <data name="Amount (Baht)" xml:space="preserve">
+    <value>จำนวน (บาท)</value>
+  </data>
+  <data name="Add Test Money" xml:space="preserve">
+    <value>เติมเงินทดสอบ</value>
+  </data>
+  <data name="Added instantly, no payment needed. Test Money can only pay for gigs posted in Test Money." xml:space="preserve">
+    <value>เติมได้ทันทีโดยไม่ต้องชำระเงิน เงินทดสอบใช้จ่ายได้เฉพาะงานที่โพสต์ด้วยเงินทดสอบเท่านั้น</value>
+  </data>
+  <data name="Test Money top-up is disabled on this server." xml:space="preserve">
+    <value>เซิร์ฟเวอร์นี้ปิดการเติมเงินทดสอบไว้</value>
+  </data>
+  <data name="Transaction history" xml:space="preserve">
+    <value>ประวัติธุรกรรม</value>
+  </data>
+  <data name="No transactions yet." xml:space="preserve">
+    <value>ยังไม่มีธุรกรรม</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>วันที่</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>รายละเอียด</value>
+  </data>
+  <data name="Gig #{0}" xml:space="preserve">
+    <value>งาน #{0}</value>
+  </data>
+  <data name="Top-up" xml:space="preserve">
+    <value>เติมเงิน</value>
+  </data>
+  <data name="Escrow hold" xml:space="preserve">
+    <value>พักเงินใน Escrow</value>
+  </data>
+  <data name="Payment received" xml:space="preserve">
+    <value>ได้รับค่าตอบแทน</value>
+  </data>
+  <data name="Escrow refund" xml:space="preserve">
+    <value>คืนเงินจาก Escrow</value>
+  </data>
+  <data name="Added {0:N2} Baht of Test Money. New Test balance: {1:N2} Baht." xml:space="preserve">
+    <value>เติมเงินทดสอบ {0:N2} บาทแล้ว ยอดเงินทดสอบใหม่: {1:N2} บาท</value>
+  </data>
+  <data name="Top-up amount must be between {1} and {2} Baht." xml:space="preserve">
+    <value>จำนวนเงินที่เติมต้องอยู่ระหว่าง {1} ถึง {2} บาท</value>
+  </data>
+  <data name="Top-up amount must be between {0} and {1} Baht, with at most 2 decimal places." xml:space="preserve">
+    <value>จำนวนเงินที่เติมต้องอยู่ระหว่าง {0} ถึง {1} บาท และมีทศนิยมไม่เกิน 2 ตำแหน่ง</value>
+  </data>
+  <data name="Your Test Money balance is too high to top up further." xml:space="preserve">
+    <value>ยอดเงินทดสอบของคุณสูงเกินกว่าจะเติมเพิ่มได้</value>
+  </data>
+  <data name="You don't have enough Test Money to post a gig worth {0} Baht." xml:space="preserve">
+    <value>คุณมีเงินทดสอบไม่พอสำหรับโพสต์งานมูลค่า {0} บาท</value>
+  </data>
+  <data name="Unknown currency." xml:space="preserve">
+    <value>ไม่รู้จักสกุลเงินนี้</value>
+  </data>
+  <data name="Amount must be positive, with at most 2 decimal places." xml:space="preserve">
+    <value>จำนวนเงินต้องมากกว่าศูนย์ และมีทศนิยมไม่เกิน 2 ตำแหน่ง</value>
+  </data>
+  <data name="Pay with" xml:space="preserve">
+    <value>ชำระด้วย</value>
+  </data>
+  <data name="Platform credits" xml:space="preserve">
+    <value>เครดิต</value>
+  </data>
+  <data name="Paid in Test Money" xml:space="preserve">
+    <value>ชำระด้วยเงินทดสอบ</value>
+  </data>
+  <data name="Top up Test Money" xml:space="preserve">
+    <value>เติมเงินทดสอบ</value>
+  </data>
+  <data name="Test Money can only pay for gigs posted in Test Money." xml:space="preserve">
+    <value>เงินทดสอบใช้จ่ายได้เฉพาะงานที่โพสต์ด้วยเงินทดสอบเท่านั้น</value>
+  </data>
+  <data name="Post gig &amp; hold reward in escrow" xml:space="preserve">
+    <value>โพสต์งานและพักค่าตอบแทนใน Escrow</value>
+  </data>
+  <data name="Topped up" xml:space="preserve">
+    <value>เติมเข้าระบบ</value>
+  </data>
+  <data name="Test Money is kept separate from your credits and the two can never be mixed." xml:space="preserve">
+    <value>เงินทดสอบถูกเก็บแยกจากเครดิตของคุณ และทั้งสองจะไม่มีวันปะปนกัน</value>
+  </data>
+  <data name="Please choose at least one file." xml:space="preserve">
+    <value>กรุณาเลือกไฟล์อย่างน้อยหนึ่งไฟล์</value>
+  </data>
+  <data name="You can upload at most {0} files at a time." xml:space="preserve">
+    <value>อัปโหลดได้ครั้งละไม่เกิน {0} ไฟล์</value>
+  </data>
+  <data name="A gig can have at most {0} attachments." xml:space="preserve">
+    <value>งานหนึ่งงานแนบไฟล์ได้ไม่เกิน {0} ไฟล์</value>
+  </data>
+  <data name='The file "{0}" is empty.' xml:space="preserve">
+    <value>ไฟล์ "{0}" ว่างเปล่า</value>
+  </data>
+  <data name='The file "{0}" is larger than {1} MB.' xml:space="preserve">
+    <value>ไฟล์ "{0}" มีขนาดเกิน {1} MB</value>
+  </data>
+  <data name='The file type of "{0}" is not allowed. Allowed: {1}' xml:space="preserve">
+    <value>ไม่อนุญาตชนิดไฟล์ของ "{0}" ชนิดที่อนุญาต: {1}</value>
+  </data>
+  <data name='The content of "{0}" does not match its file type.' xml:space="preserve">
+    <value>เนื้อหาของไฟล์ "{0}" ไม่ตรงกับนามสกุลไฟล์</value>
+  </data>
+  <data name="You can't add files to this gig." xml:space="preserve">
+    <value>คุณไม่สามารถแนบไฟล์ในงานนี้ได้</value>
+  </data>
+  <data name="File not found." xml:space="preserve">
+    <value>ไม่พบไฟล์</value>
+  </data>
+  <data name="You can only delete files you uploaded." xml:space="preserve">
+    <value>คุณลบได้เฉพาะไฟล์ที่คุณอัปโหลดเอง</value>
+  </data>
+  <data name="Files can't be removed after the gig has ended." xml:space="preserve">
+    <value>ไม่สามารถลบไฟล์ได้หลังจากงานสิ้นสุดแล้ว</value>
+  </data>
+  <data name="{0} file(s) uploaded." xml:space="preserve">
+    <value>อัปโหลดแล้ว {0} ไฟล์</value>
+  </data>
+  <data name="File deleted." xml:space="preserve">
+    <value>ลบไฟล์แล้ว</value>
+  </data>
+  <data name="Gig saved to your bookmarks." xml:space="preserve">
+    <value>บันทึกงานไว้ในบุ๊กมาร์กแล้ว</value>
+  </data>
+  <data name="Gig removed from your bookmarks." xml:space="preserve">
+    <value>นำงานออกจากบุ๊กมาร์กแล้ว</value>
+  </data>
+  <data name="Delete this file?" xml:space="preserve">
+    <value>ต้องการลบไฟล์นี้หรือไม่?</value>
+  </data>
+  <data name="Remove bookmark" xml:space="preserve">
+    <value>นำออกจากบุ๊กมาร์ก</value>
+  </data>
+  <data name="Save for later" xml:space="preserve">
+    <value>บันทึกไว้ดูภายหลัง</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>บันทึกไว้</value>
+  </data>
+  <data name="Attachments" xml:space="preserve">
+    <value>ไฟล์แนบ</value>
+  </data>
+  <data name="No files attached yet." xml:space="preserve">
+    <value>ยังไม่มีไฟล์แนบ</value>
+  </data>
+  <data name="From the helper: only you and the requester can see this" xml:space="preserve">
+    <value>จากผู้รับงาน: เห็นได้เฉพาะคุณและผู้จ้างเท่านั้น</value>
+  </data>
+  <data name="Helper only" xml:space="preserve">
+    <value>เฉพาะคู่สัญญา</value>
+  </data>
+  <data name="Add files or images" xml:space="preserve">
+    <value>แนบไฟล์หรือรูปภาพ</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>อัปโหลด</value>
+  </data>
+  <data name="Up to 5 files at a time, 5 MB each. Allowed: {0}" xml:space="preserve">
+    <value>ครั้งละไม่เกิน 5 ไฟล์ ไฟล์ละไม่เกิน 5 MB ชนิดที่อนุญาต: {0}</value>
+  </data>
+  <data name="Files you upload as the helper are visible only to you and the requester." xml:space="preserve">
+    <value>ไฟล์ที่คุณอัปโหลดในฐานะผู้รับงานจะเห็นได้เฉพาะคุณและผู้จ้างเท่านั้น</value>
+  </data>
+  <data name="Saved gigs" xml:space="preserve">
+    <value>งานที่บันทึกไว้</value>
+  </data>
+  <data name="Gigs you bookmarked to come back to later." xml:space="preserve">
+    <value>งานที่คุณบุ๊กมาร์กไว้เพื่อกลับมาดูภายหลัง</value>
+  </data>
+  <data name="No saved gigs yet" xml:space="preserve">
+    <value>ยังไม่มีงานที่บันทึกไว้</value>
+  </data>
+  <data name="Tap the bookmark icon on any gig to save it here." xml:space="preserve">
+    <value>กดไอคอนบุ๊กมาร์กบนงานใดก็ได้เพื่อบันทึกไว้ที่นี่</value>
+  </data>
+  <data name="Continue with Google" xml:space="preserve">
+    <value>ดำเนินการต่อด้วย Google</value>
+  </data>
+  <data name="Continue with {0}" xml:space="preserve">
+    <value>ดำเนินการต่อด้วย {0}</value>
   </data>
 </root>

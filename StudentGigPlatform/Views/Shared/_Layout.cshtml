@@ -4,10 +4,12 @@
     var action = ViewContext.RouteData.Values["action"]?.ToString();
     var isMineScope = string.Equals(Context.Request.Query["scope"], GigListViewModel.ScopeMine, StringComparison.OrdinalIgnoreCase);
     string Active(bool on) => on ? "active" : "";
-    var browseActive = controller == "Gig" && action == "Index" && !isMineScope;
+    var isSavedScope = string.Equals(Context.Request.Query["scope"], GigListViewModel.ScopeSaved, StringComparison.OrdinalIgnoreCase);
+    var browseActive = controller == "Gig" && action == "Index" && !isMineScope && !isSavedScope;
     var mineActive = controller == "Gig" && action == "Index" && isMineScope;
     var createActive = controller == "Gig" && action == "Create";
     var adminActive = controller == "Admin";
+    var walletActive = controller == "Payment";
     var lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "th" ? "th" : "en";
 }
 <!DOCTYPE html>
@@ -54,6 +56,11 @@
                             <li class="nav-item">
                                 <a class="nav-link @Active(createActive)" asp-area="" asp-controller="Gig" asp-action="Create">
                                     <i class="bi bi-plus-circle"></i> @L["Post a gig"]
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @Active(walletActive)" asp-area="" asp-controller="Payment" asp-action="Wallet">
+                                    <i class="bi bi-wallet2"></i> @L["Wallet"]
                                 </a>
                             </li>
                         }

@@ -18,6 +18,12 @@
                 <li>
                     <a class="dropdown-item" asp-area="" asp-controller="Gig" asp-action="Index" asp-route-scope="mine"><i class="bi bi-briefcase"></i> @L["My gigs"]</a>
                 </li>
+                <li>
+                    <a class="dropdown-item" asp-area="" asp-controller="Gig" asp-action="Index" asp-route-scope="saved"><i class="bi bi-bookmark"></i> @L["Saved gigs"]</a>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-area="" asp-controller="Payment" asp-action="Wallet"><i class="bi bi-wallet2"></i> @L["My wallet"]</a>
+                </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
                     <form asp-area="Identity" asp-page="/Account/Logout"

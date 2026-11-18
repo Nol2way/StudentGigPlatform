@@ -1,7 +1,7 @@
 @inject SignInManager<User> SignInManager
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
-    var items = new List<(string Page, string Text, string Icon, string Css, string? Aria)>
+    var items = new List<(string Page, string Text, string Icon, string? Css, string? Aria)>
     {
         ("./Index", "Profile", "bi-person", ManageNavPages.IndexNavClass(ViewContext), ManageNavPages.IndexAriaCurrent(ViewContext)),
         ("./Email", "Email", "bi-envelope", ManageNavPages.EmailNavClass(ViewContext), ManageNavPages.EmailAriaCurrent(ViewContext)),

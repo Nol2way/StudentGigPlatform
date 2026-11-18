@@ -1,0 +1,119 @@
+@model WalletViewModel
+@using StudentGigPlatform.Models
+@{
+    ViewData["Title"] = L["My wallet"];
+}
+
+<div class="gs-page-title mb-4">
+    <div class="gs-icon-chip"><i class="bi bi-wallet2"></i></div>
+    <div>
+        <h1 class="h3 mb-0">@L["My wallet"]</h1>
+        <p class="text-muted mb-0">@L["Test Money is kept separate from your credits and the two can never be mixed."]</p>
+    </div>
+</div>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-4 mb-4">
+    @* ---------- Test Money: simulated, self top-up ---------- *@
+    <div class="col-lg-8">
+        <div class="card h-100" style="border-color:#bae6fd">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center gap-2 small fw-semibold text-muted">
+                        <span class="gs-icon-chip" style="width:32px;height:32px;font-size:1rem;border-radius:9px"><i class="bi bi-tools"></i></span>
+                        @L["Test Money"]
+                    </div>
+                    <span class="badge rounded-pill text-bg-info">@L["For testing only"]</span>
+                </div>
+                <div class="gs-reward-amount mb-3">@Model.TestBalance.ToString("N2") <small>@L["THB (test)"]</small></div>
+
+                @if (Model.TestTopUpEnabled)
+                {
+                    <form asp-action="TopUpTest" method="post" class="d-grid gap-2" id="topup-form">
+                        <label asp-for="TopUpForm.Amount" class="form-label small fw-semibold mb-0"></label>
+                        <div class="input-group">
+                            <span class="input-group-text">฿</span>
+                            <input asp-for="TopUpForm.Amount" class="form-control" type="number" min="0.01" max="@Model.MaxTestTopUp" step="0.01" />
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-plus-lg"></i> @L["Add Test Money"]</button>
+                        </div>
+                        <span asp-validation-for="TopUpForm.Amount" class="text-danger small"></span>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var preset in new[] { 100, 500, 1000 })
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-preset="@preset">฿@preset.ToString("N0")</button>
+                            }
+                        </div>
+                        <div class="form-text">@L["Added instantly, no payment needed. Test Money can only pay for gigs posted in Test Money."]</div>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-secondary mb-0 small">@L["Test Money top-up is disabled on this server."]</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@* ---------- Ledger (TransactionHistory) ---------- *@
+<div class="card">
+    <div class="card-body p-4">
+        <h2 class="h6 mb-3"><i class="bi bi-clock-history text-primary me-1"></i> @L["Transaction history"]</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p class="text-muted small mb-0">@L["No transactions yet."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="small text-muted">
+                            <th>@L["Date"]</th>
+                            <th>@L["Wallet"]</th>
+                            <th>@L["Type"]</th>
+                            <th>@L["Details"]</th>
+                            <th class="text-end">@L["Amount"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in Model.History)
+                        {
+                            <tr>
+                                <td class="small text-nowrap"><time datetime="@e.CreatedAt.ToString("o")">@e.CreatedAt.ToString("dd MMM yyyy HH:mm")</time></td>
+                                <td>
+                                    <span class="badge rounded-pill text-bg-info">
+                                        @L[CurrencyDisplay.NameKey(e.Currency)]
+                                    </span>
+                                </td>
+                                <td class="small">@L[CurrencyDisplay.TypeKey(e.Type)]</td>
+                                <td class="small">
+                                    @if (e.GigId is int gigId)
+                                    {
+                                        <a asp-controller="Gig" asp-action="Details" asp-route-id="@gigId">@L["Gig #{0}", gigId]</a>
+                                    }
+                                </td>
+                                <td class="text-end fw-semibold text-nowrap @(e.Amount < 0 ? "text-danger" : "text-success")">
+                                    @(e.Amount > 0 ? "+" : "")@e.Amount.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Preset buttons fill the amount field; the server still validates the value.
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.getElementById("TopUpForm_Amount").value = btn.dataset.preset;
+            });
+        });
+    </script>
+}

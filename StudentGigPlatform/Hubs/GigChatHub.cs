@@ -67,7 +67,7 @@ public class GigChatHub : Hub
         // Persist first, then broadcast: a message that appears on screen is guaranteed to be saved.
         var result = await _chat.SaveMessageAsync(gigId, userId, content, Context.ConnectionAborted);
         if (!result.Succeeded)
-            throw new HubException(result.Error);   // HubException text is safely forwarded to the caller
+            throw new HubException(result.LocalizedError(_L));   // HubException text is safely forwarded to the caller
 
         await Clients.Group(GroupName(gigId)).SendAsync(ReceiveMessageEvent, result.Value, Context.ConnectionAborted);
     }

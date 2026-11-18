@@ -18,7 +18,7 @@ public interface IGigTransactionService
     Task<int> GetBalanceAsync(string userId, CancellationToken ct = default);
 
     /// <summary>Open: inserts the gig and moves the reward from the requester's wallet into escrow.</summary>
-    Task<ServiceResult<int>> CreateGigWithEscrowAsync(ViewModels.CreateGigViewModel model, string requesterId, CancellationToken ct = default);
+    Task<ServiceResult<int>> CreateGigWithEscrowAsync(CreateGigCommand command, string requesterId, CancellationToken ct = default);
 
     /// <summary>Open -> In Progress: the requester picks one applicant; all other applications are rejected.</summary>
     Task<ServiceResult<int>> AcceptApplicationAsync(int applicationId, string requesterId, CancellationToken ct = default);
@@ -28,4 +28,19 @@ public interface IGigTransactionService
 
     /// <summary>Open -> Cancelled: escrow is refunded to the requester.</summary>
     Task<ServiceResult> CancelGigAsync(int gigId, string requesterId, CancellationToken ct = default);
+
+    /// <summary>In Progress -> Cancelled: the provider gives the job up; escrow is refunded to the requester.</summary>
+    Task<ServiceResult> WithdrawAsync(int gigId, string providerId, CancellationToken ct = default);
+
+    /// <summary>
+    /// In Progress -> Completed (pay the provider) or Cancelled (refund the requester), decided by an
+    /// administrator when the two students cannot agree. The caller must enforce the Admin role.
+    /// </summary>
+    Task<ServiceResult> ResolveDisputeAsync(int gigId, bool payProvider, string adminId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Issues new credits to the user with this email and logs them as AdminGrant. This is the only
+    /// place credits are created; accounts start at 0. The caller must enforce the Admin role.
+    /// </summary>
+    Task<ServiceResult> GrantCreditsAsync(string email, int amount, string grantedBy, CancellationToken ct = default);
 }

@@ -9,7 +9,9 @@ public enum TransactionType
     /// <summary>Escrowed credits paid out to the provider when the gig is completed.</summary>
     EscrowRelease = 1,
     /// <summary>Escrowed credits returned to the requester when an open gig is cancelled.</summary>
-    EscrowRefund = 2
+    EscrowRefund = 2,
+    /// <summary>New credits issued to a user by an administrator. The ONLY way credits are created.</summary>
+    AdminGrant = 3
 }
 
 /// <summary>

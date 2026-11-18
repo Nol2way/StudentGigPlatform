@@ -1,4 +1,5 @@
 @model CreateGigViewModel
+@using StudentGigPlatform.Models
 @{
     ViewData["Title"] = L["Post a gig"];
 }
@@ -22,7 +23,12 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body p-4 p-md-5">
-                <form asp-action="Create" method="post">
+                @if (Model.AvailableCredits == 0)
+                {
+                    <div class="alert alert-info"><i class="bi bi-info-circle"></i><div>@L["You have no credits yet. Earn credits by completing gigs for other students, or ask an administrator for a top-up."]</div></div>
+                }
+                <form asp-action="Create" method="post" id="create-gig-form" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="SubmissionToken" />
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
                     <div class="mb-4">
@@ -55,11 +61,46 @@
                     </div>
 
                     <div class="mb-4">
+                        <label for="Attachments" class="form-label">@L["Attachments"] <span class="text-muted fw-normal">(@L["optional"])</span></label>
+                        <input type="file" name="Attachments" id="Attachments" class="form-control" multiple
+                               accept="@StudentGigPlatform.Services.AttachmentService.AcceptAttribute" />
+                        <div class="form-text">@L["Up to 5 files at a time, 5 MB each. Allowed: {0}", StudentGigPlatform.Services.AttachmentService.AllowedExtensionsForDisplay]</div>
+                        <div id="attachment-preview" class="gs-gallery gs-gallery-sm mt-2"></div>
+                        <span asp-validation-for="Attachments" class="text-danger small"></span>
+                    </div>
+
+                    @* Which wallet funds the escrow. The value "" binds to null = credits (the original system). *@
+                    <fieldset class="mb-4">
+                        <legend class="form-label fs-6">@L["Pay with"]</legend>
+                        <div class="d-flex flex-wrap gap-2" role="radiogroup">
+                            @foreach (var (value, label, icon, balance, unitKey) in new[]
+                            {
+                                ("", "Platform credits", "bi-coin", Model.AvailableCredits.ToString("N0"), "credits"),
+                                (nameof(CurrencyType.TestMoney), "Test Money", "bi-tools", Model.AvailableTestMoney.ToString("N2"), "THB (test)"),
+                            })
+                            {
+                                var id = "currency-" + (value == "" ? "credits" : value);
+                                var isChecked = (Model.Currency?.ToString() ?? "") == value;
+                                <input type="radio" class="btn-check" name="@nameof(CreateGigViewModel.Currency)" id="@id" value="@value"
+                                       checked="@isChecked" data-unit="@L[unitKey]" data-balance="@balance" />
+                                <label class="btn btn-outline-secondary text-start" for="@id">
+                                    <i class="bi @icon"></i> @L[label]
+                                    <span class="d-block small opacity-75">@balance @L[unitKey]</span>
+                                </label>
+                            }
+                        </div>
+                        <div class="form-text">
+                            @L["Test Money can only pay for gigs posted in Test Money."]
+                            <a asp-controller="Payment" asp-action="Wallet">@L["Top up Test Money"]</a>
+                        </div>
+                    </fieldset>
+
+                    <div class="mb-4">
                         <label asp-for="Reward" class="form-label"></label>
-                        <div class="input-group" style="max-width: 280px">
+                        <div class="input-group" style="max-width: 320px">
                             <span class="input-group-text"><i class="bi bi-coin text-warning"></i></span>
-                            <input asp-for="Reward" class="form-control" type="number" min="1" max="@Model.AvailableCredits" />
-                            <span class="input-group-text">@L["credits"]</span>
+                            <input asp-for="Reward" class="form-control" type="number" min="1" max="10000" />
+                            <span class="input-group-text" id="reward-unit">@L[CurrencyDisplay.UnitKey(Model.Currency)]</span>
                         </div>
                         <span asp-validation-for="Reward" class="text-danger small"></span>
                     </div>
@@ -67,7 +108,7 @@
                     <hr class="my-4 opacity-10" />
 
                     <div class="d-flex flex-wrap gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-lock"></i> @L["Post gig & hold credits"]</button>
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-lock"></i> @L["Post gig & hold reward in escrow"]</button>
                         <a asp-action="Index" class="btn btn-outline-secondary btn-lg">@L["Cancel"]</a>
                     </div>
                 </form>
@@ -79,7 +120,7 @@
         <div class="card mb-3" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color:#fde68a">
             <div class="card-body p-4">
                 <div class="small fw-semibold" style="color:#92400e">@L["Available balance"]</div>
-                <div class="gs-reward-amount mt-1" style="color:#78350f">@Model.AvailableCredits.ToString("N0") <small style="color:#92400e">@L["credits"]</small></div>
+                <div class="gs-reward-amount mt-1" style="color:#78350f"><span id="available-amount">@Model.AvailableCredits.ToString("N0")</span> <small style="color:#92400e" id="available-unit">@L["credits"]</small></div>
             </div>
         </div>
         <div class="card">
@@ -98,4 +139,60 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Double-submit guard (convenience layer): posting a gig debits credits, so a double-click
+        // must not send the form twice. The server enforces the same rule with SubmissionToken.
+        // The button is disabled only once client-side validation has passed, otherwise the user
+        // could not correct the form and try again.
+        // Keep the unit label and "Available balance" card in sync with the selected wallet.
+        (function () {
+            function sync() {
+                const picked = document.querySelector("input[name=Currency]:checked");
+                if (!picked) return;
+                document.getElementById("reward-unit").textContent = picked.dataset.unit;
+                document.getElementById("available-unit").textContent = picked.dataset.unit;
+                document.getElementById("available-amount").textContent = picked.dataset.balance;
+            }
+            document.querySelectorAll("input[name=Currency]").forEach(r => r.addEventListener("change", sync));
+            sync();
+        })();
+
+        // Local preview of the chosen images (nothing is uploaded until the form is submitted).
+        (function () {
+            const input = document.getElementById("Attachments");
+            const box = document.getElementById("attachment-preview");
+            input.addEventListener("change", function () {
+                box.replaceChildren();
+                for (const file of input.files) {
+                    const fig = document.createElement("figure");
+                    fig.className = "gs-thumb";
+                    if (file.type.startsWith("image/")) {
+                        const img = document.createElement("img");
+                        img.src = URL.createObjectURL(file);
+                        img.alt = file.name;
+                        fig.appendChild(img);
+                    } else {
+                        const icon = document.createElement("div");
+                        icon.className = "gs-thumb-file";
+                        icon.innerHTML = '<i class="bi bi-file-earmark"></i>';
+                        fig.appendChild(icon);
+                    }
+                    const cap = document.createElement("figcaption");
+                    cap.textContent = file.name;   // textContent: a file name can never inject HTML
+                    fig.appendChild(cap);
+                    box.appendChild(fig);
+                }
+            });
+        })();
+
+        (function () {
+            const form = document.getElementById("create-gig-form");
+            form.addEventListener("submit", function (e) {
+                if (window.jQuery && jQuery(form).valid && !jQuery(form).valid()) return;
+                if (form.dataset.submitted) { e.preventDefault(); return; }
+                form.dataset.submitted = "1";
+                form.querySelector("button[type=submit]").disabled = true;
+            });
+        })();
+    </script>
 }

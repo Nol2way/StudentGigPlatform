@@ -1,7 +1,9 @@
 @model GigListViewModel
 @{
     var mine = Model.Scope == GigListViewModel.ScopeMine;
-    ViewData["Title"] = mine ? L["My gigs"] : L["Browse gigs"];
+    var saved = Model.Scope == GigListViewModel.ScopeSaved;
+    ViewData["Title"] = mine ? L["My gigs"] : saved ? L["Saved gigs"] : L["Browse gigs"];
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
     var hasSearch = !string.IsNullOrWhiteSpace(Model.Search);
 }
 
@@ -10,11 +12,11 @@
     <div class="position-relative d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="z-index:1">
         <div>
             <div class="small fw-semibold text-uppercase opacity-75 mb-1" style="letter-spacing:.08em">
-                <i class="bi @(mine ? "bi-briefcase" : "bi-stars")"></i> @(mine ? L["Your workspace"] : L["Student Gig & Skill Exchange"])
+                <i class="bi @(mine ? "bi-briefcase" : saved ? "bi-bookmark-star" : "bi-stars")"></i> @(mine || saved ? L["Your workspace"] : L["Student Gig & Skill Exchange"])
             </div>
-            <h1 class="h2 mb-1">@(mine ? L["My gigs"] : L["Find a gig, lend a skill"])</h1>
+            <h1 class="h2 mb-1">@(mine ? L["My gigs"] : saved ? L["Saved gigs"] : L["Find a gig, lend a skill"])</h1>
             <p class="mb-0">
-                @(mine ? L["Gigs you posted or are working on."] : L["Open requests from students who need a hand — earn credits by helping out."])
+                @(mine ? L["Gigs you posted or are working on."] : saved ? L["Gigs you bookmarked to come back to later."] : L["Open requests from students who need a hand — earn credits by helping out."])
             </p>
         </div>
         @if (Model.IsAuthenticated)
@@ -34,10 +36,13 @@
     {
         <ul class="nav gs-tabs flex-shrink-0">
             <li class="nav-item">
-                <a class="nav-link @(mine ? "" : "active")" asp-action="Index" asp-route-search="@Model.Search"><i class="bi bi-grid"></i> @L["Open gigs"]</a>
+                <a class="nav-link @(mine || saved ? "" : "active")" asp-action="Index" asp-route-search="@Model.Search"><i class="bi bi-grid"></i> @L["Open gigs"]</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link @(mine ? "active" : "")" asp-action="Index" asp-route-scope="mine" asp-route-search="@Model.Search"><i class="bi bi-person-workspace"></i> @L["My gigs"]</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link @(saved ? "active" : "")" asp-action="Index" asp-route-scope="saved" asp-route-search="@Model.Search" id="tab-saved"><i class="bi bi-bookmark"></i> @L["Saved"]</a>
             </li>
         </ul>
     }
@@ -58,19 +63,23 @@
 {
     <div class="d-flex align-items-center gap-2 mb-3 small text-muted">
         <span>@L[Model.Gigs.Count == 1 ? "{0} result for" : "{0} results for", Model.Gigs.Count] <strong class="text-body">"@Model.Search"</strong></span>
-        <a asp-action="Index" asp-route-scope="@(mine ? "mine" : null)" class="ms-1"><i class="bi bi-x-circle"></i> @L["Clear"]</a>
+        <a asp-action="Index" asp-route-scope="@(mine || saved ? Model.Scope : null)" class="ms-1"><i class="bi bi-x-circle"></i> @L["Clear"]</a>
     </div>
 }
 
 @if (Model.Gigs.Count == 0)
 {
     <div class="gs-empty">
-        <div class="gs-icon-chip"><i class="bi @(hasSearch ? "bi-search" : "bi-inbox")"></i></div>
-        <h2 class="h5 mb-1">@(hasSearch ? L["No matches found"] : L["No gigs here yet"])</h2>
+        <div class="gs-icon-chip"><i class="bi @(hasSearch ? "bi-search" : saved ? "bi-bookmark" : "bi-inbox")"></i></div>
+        <h2 class="h5 mb-1">@(hasSearch ? L["No matches found"] : saved ? L["No saved gigs yet"] : L["No gigs here yet"])</h2>
         <p class="text-muted mb-3">
-            @(hasSearch ? L["Nothing matches \"{0}\". Try a different keyword.", Model.Search!] : L["When students post requests, they'll show up here."])
+            @(hasSearch ? L["Nothing matches \"{0}\". Try a different keyword.", Model.Search!] : saved ? L["Tap the bookmark icon on any gig to save it here."] : L["When students post requests, they'll show up here."])
         </p>
-        @if (Model.IsAuthenticated)
+        @if (saved && !hasSearch)
+        {
+            <a asp-action="Index" class="btn btn-primary"><i class="bi bi-compass"></i> @L["Browse gigs"]</a>
+        }
+        else if (Model.IsAuthenticated)
         {
             <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> @L["Be the first to post one"]</a>
         }
@@ -83,8 +92,19 @@ else
         {
             <div class="col">
                 <article class="card gig-card h-100 position-relative @(gig.IsMine ? "is-mine" : "")">
+                    @if (Model.IsAuthenticated)
+                    {
+                        @* z-index puts the button above the card's stretched link, so clicking it doesn't open the gig. *@
+                        <form asp-action="Bookmark" asp-route-id="@gig.Id" method="post" class="gs-card-bookmark">
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            <button type="submit" class="@(gig.IsBookmarked ? "is-saved" : "")" aria-pressed="@(gig.IsBookmarked ? "true" : "false")"
+                                    title="@(gig.IsBookmarked ? L["Remove bookmark"] : L["Save for later"])" aria-label="@(gig.IsBookmarked ? L["Remove bookmark"] : L["Save for later"])">
+                                <i class="bi @(gig.IsBookmarked ? "bi-bookmark-fill" : "bi-bookmark")"></i>
+                            </button>
+                        </form>
+                    }
                     <div class="card-body d-flex flex-column">
-                        <div class="d-flex flex-wrap gap-2 mb-3">
+                        <div class="d-flex flex-wrap gap-2 mb-3 pe-5">
                             <partial name="_GigStatusBadge" model="gig.Status" />
                             @if (!string.IsNullOrEmpty(gig.Category))
                             {
@@ -104,12 +124,18 @@ else
                                 <span class="gs-avatar sm">@(string.IsNullOrEmpty(gig.RequesterName) ? "?" : gig.RequesterName.Substring(0, 1))</span>
                                 <span class="text-truncate fw-semibold">@gig.RequesterName</span>
                             </div>
-                            <span class="gs-reward" title="@L["Reward"]"><i class="bi bi-coin"></i> @gig.Reward.ToString("N0")</span>
+                            <span class="gs-reward" title="@L["Reward"]"><i class="bi @(gig.Currency is null ? "bi-coin" : "bi-cash")"></i> @gig.Reward.ToString("N0")@(gig.Currency is null ? "" : " " + L[CurrencyDisplay.UnitKey(gig.Currency)])</span>
                         </div>
                     </div>
                     <div class="card-footer d-flex justify-content-between">
                         <span><i class="bi bi-clock"></i> <time datetime="@gig.CreatedAt.ToString("o")">@gig.CreatedAt.ToString("dd MMM yyyy")</time></span>
-                        <span><i class="bi bi-people"></i> @L[gig.ApplicationCount == 1 ? "{0} applicant" : "{0} applicants", gig.ApplicationCount]</span>
+                        <span>
+                            @if (gig.AttachmentCount > 0)
+                            {
+                                <span class="me-2" title="@L["Attachments"]"><i class="bi bi-paperclip"></i> @gig.AttachmentCount</span>
+                            }
+                            <i class="bi bi-people"></i> @L[gig.ApplicationCount == 1 ? "{0} applicant" : "{0} applicants", gig.ApplicationCount]
+                        </span>
                     </div>
                 </article>
             </div>

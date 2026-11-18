@@ -7,7 +7,8 @@ namespace StudentGigPlatform.Models;
 ///   Open        -> credits are held in escrow, students can apply
 ///   InProgress  -> requester accepted one applicant (the provider); chat is unlocked
 ///   Completed   -> requester confirmed the work; escrow released to the provider
-///   Cancelled   -> requester cancelled while still Open; escrow refunded
+///   Cancelled   -> escrow refunded to the requester: the requester cancelled while still Open,
+///                  the provider withdrew while InProgress, or an admin resolved a dispute
 /// </summary>
 public enum GigStatus
 {
@@ -31,8 +32,19 @@ public class Gig
     [MaxLength(60)]
     public string? Category { get; set; }
 
-    /// <summary>Credits paid to the provider on completion (held in escrow until then).</summary>
+    /// <summary>
+    /// Amount paid to the provider on completion (held in escrow until then), in the unit given by
+    /// <see cref="Currency"/>: credits, or whole Baht of test/real money.
+    /// </summary>
     public int Reward { get; set; }
+
+    /// <summary>
+    /// How the reward is paid. <c>null</c> = platform credits (the original system, so every gig created
+    /// before the wallet existed keeps working unchanged). TestMoney = escrow is taken from,
+    /// and paid back to, the matching money wallet. Fixed when the gig is posted; never changes afterwards,
+    /// so hold, release and refund always touch the same wallet.
+    /// </summary>
+    public CurrencyType? Currency { get; set; }
 
     public GigStatus Status { get; set; } = GigStatus.Open;
 
@@ -51,4 +63,6 @@ public class Gig
 
     public ICollection<GigApplication> Applications { get; set; } = new List<GigApplication>();
     public ICollection<ChatMessage> Messages { get; set; } = new List<ChatMessage>();
+    public ICollection<GigAttachment> Attachments { get; set; } = new List<GigAttachment>();
+    public ICollection<GigBookmark> Bookmarks { get; set; } = new List<GigBookmark>();
 }

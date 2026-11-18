@@ -2,10 +2,16 @@
 @{
     ViewData["Title"] = Model.Title;
     string Initial(string? s) => string.IsNullOrEmpty(s) ? "?" : s.Substring(0, 1);
+    var unit = L[CurrencyDisplay.UnitKey(Model.Currency)];
     // Strings used inside JavaScript confirm() dialogs must be JS-encoded, not just HTML-encoded.
     var confirmComplete = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(
-        L["Mark as completed and release {0} credits to the provider? This cannot be undone.", Model.Reward]);
-    var confirmCancel = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Cancel this gig and refund your credits?"]);
+        L["Mark as completed and release {0} {1} to the provider? This cannot be undone.", Model.Reward, unit]);
+    var confirmCancel = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Cancel this gig and get the reward refunded?"]);
+    var confirmWithdraw = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(
+        L["Withdraw from this gig? The {0} {1} go back to the requester and you will not be paid.", Model.Reward, unit]);
+    var confirmDeleteFile = System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(L["Delete this file?"]);
+    var images = Model.Attachments.Where(a => a.IsImage).ToList();
+    var documents = Model.Attachments.Where(a => !a.IsImage).ToList();
 }
 
 <nav aria-label="breadcrumb">
@@ -27,7 +33,21 @@
                         <span class="gs-badge gs-badge-neutral"><i class="bi bi-tag"></i> @Model.Category</span>
                     }
                 </div>
-                <h1 class="h2 mb-3">@Model.Title</h1>
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <h1 class="h2 mb-0">@Model.Title</h1>
+                    @if (User.Identity!.IsAuthenticated)
+                    {
+                        <form asp-action="Bookmark" asp-route-id="@Model.Id" method="post" class="flex-shrink-0">
+                            <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = Model.Id })" />
+                            <button type="submit" id="bookmark-toggle" class="btn @(Model.IsBookmarked ? "btn-warning" : "btn-outline-secondary") gs-bookmark-btn"
+                                    aria-pressed="@(Model.IsBookmarked ? "true" : "false")"
+                                    title="@(Model.IsBookmarked ? L["Remove bookmark"] : L["Save for later"])">
+                                <i class="bi @(Model.IsBookmarked ? "bi-bookmark-fill" : "bi-bookmark")"></i>
+                                <span class="d-none d-sm-inline">@(Model.IsBookmarked ? L["Saved"] : L["Save"])</span>
+                            </button>
+                        </form>
+                    }
+                </div>
 
                 <div class="gs-meta mb-4">
                     <span><span class="gs-avatar sm">@Initial(Model.RequesterName)</span> @L["Posted by"] <strong class="text-body">@Model.RequesterName</strong></span>
@@ -44,6 +64,103 @@
                 <div class="gs-prose">@Model.Description</div>
             </div>
         </div>
+
+        @* ---------- Attachments: images as a gallery, other files as a list ---------- *@
+        @if (Model.Attachments.Count > 0 || Model.CanUpload)
+        {
+            <div class="card mb-4" id="attachments">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-paperclip me-1 text-primary"></i> @L["Attachments"]</span>
+                    <span class="gs-badge gs-badge-neutral">@Model.Attachments.Count</span>
+                </div>
+                <div class="card-body p-4">
+                    @if (Model.Attachments.Count == 0)
+                    {
+                        <p class="text-muted small mb-3">@L["No files attached yet."]</p>
+                    }
+
+                    @if (images.Count > 0)
+                    {
+                        <div class="gs-gallery mb-3">
+                            @foreach (var img in images)
+                            {
+                                <figure class="gs-thumb">
+                                    <a href="@Url.Action("Attachment", new { id = img.Id })" target="_blank" rel="noopener" title="@img.FileName">
+                                        <img src="@Url.Action("Attachment", new { id = img.Id })" alt="@img.FileName" loading="lazy" />
+                                    </a>
+                                    <figcaption>
+                                        <span class="text-truncate" title="@img.FileName">@img.FileName</span>
+                                        <span class="d-flex align-items-center gap-1 flex-shrink-0">
+                                            @if (!img.UploadedByRequester)
+                                            {
+                                                <i class="bi bi-lock-fill text-success" title="@L["From the helper: only you and the requester can see this"]"></i>
+                                            }
+                                            <a href="@Url.Action("Attachment", new { id = img.Id, download = true })" class="gs-thumb-action" title="@L["Download"]"><i class="bi bi-download"></i></a>
+                                            @if (img.CanDelete)
+                                            {
+                                                <form asp-action="DeleteAttachment" asp-route-id="@img.Id" method="post" class="d-inline" onsubmit="return confirm('@confirmDeleteFile');">
+                                                    <input type="hidden" name="gigId" value="@Model.Id" />
+                                                    <button type="submit" class="gs-thumb-action text-danger" title="@L["Delete"]"><i class="bi bi-trash"></i></button>
+                                                </form>
+                                            }
+                                        </span>
+                                    </figcaption>
+                                </figure>
+                            }
+                        </div>
+                    }
+
+                    @if (documents.Count > 0)
+                    {
+                        <ul class="list-unstyled gs-file-list mb-3">
+                            @foreach (var doc in documents)
+                            {
+                                <li>
+                                    <i class="bi @doc.Icon fs-4 text-primary flex-shrink-0"></i>
+                                    <div class="flex-grow-1" style="min-width:0">
+                                        <a href="@Url.Action("Attachment", new { id = doc.Id, download = true })" class="fw-semibold d-block text-truncate">@doc.FileName</a>
+                                        <span class="text-muted small">
+                                            @doc.SizeForDisplay · @doc.UploaderName · @doc.UploadedAt.ToString("dd MMM HH:mm") UTC
+                                            @if (!doc.UploadedByRequester)
+                                            {
+                                                <span class="text-success ms-1"><i class="bi bi-lock-fill"></i> @L["Helper only"]</span>
+                                            }
+                                        </span>
+                                    </div>
+                                    @if (doc.CanDelete)
+                                    {
+                                        <form asp-action="DeleteAttachment" asp-route-id="@doc.Id" method="post" onsubmit="return confirm('@confirmDeleteFile');">
+                                            <input type="hidden" name="gigId" value="@Model.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="@L["Delete"]"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    }
+
+                    @if (Model.CanUpload)
+                    {
+                        <form asp-action="UploadAttachments" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" id="upload-form"
+                              class="gs-upload">
+                            <label for="upload-files" class="form-label fw-semibold mb-1"><i class="bi bi-cloud-arrow-up"></i> @L["Add files or images"]</label>
+                            <div class="d-flex flex-column flex-sm-row gap-2">
+                                <input type="file" name="files" id="upload-files" class="form-control" multiple required
+                                       accept="@StudentGigPlatform.Services.AttachmentService.AcceptAttribute" />
+                                <button type="submit" class="btn btn-primary flex-shrink-0"><i class="bi bi-upload"></i> @L["Upload"]</button>
+                            </div>
+                            <div class="form-text">
+                                @L["Up to 5 files at a time, 5 MB each. Allowed: {0}", StudentGigPlatform.Services.AttachmentService.AllowedExtensionsForDisplay]
+                                @if (Model.IsProvider)
+                                {
+                                    <br /><i class="bi bi-lock"></i> @L["Files you upload as the helper are visible only to you and the requester."]
+                                }
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
 
         @* ---------- Requester: manage applications ---------- *@
         @if (Model.IsRequester)
@@ -112,7 +229,11 @@
                     <span class="gs-icon-chip amber" style="width:32px;height:32px;font-size:1rem;border-radius:9px"><i class="bi bi-coin"></i></span>
                     @L["Reward"]
                 </div>
-                <div class="gs-reward-amount mb-3">@Model.Reward.ToString("N0") <small>@L["credits"]</small></div>
+                <div class="gs-reward-amount mb-3">@Model.Reward.ToString("N0") <small>@unit</small></div>
+                @if (Model.Currency == StudentGigPlatform.Models.CurrencyType.TestMoney)
+                {
+                    <span class="badge rounded-pill text-bg-info mb-3">@L["Paid in Test Money"]</span>
+                }
                 <div class="gs-escrow-note mb-4">
                     <i class="bi bi-shield-check"></i>
                     <span>@L["Held safely in escrow — released to the helper only when the gig is marked completed."]</span>
@@ -131,6 +252,16 @@
                         <form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="d-grid"
                               onsubmit="return confirm('@confirmComplete');">
                             <button type="submit" class="btn btn-success"><i class="bi bi-check2-circle"></i> @L["Mark completed & pay"]</button>
+                        </form>
+                    }
+
+                    @* The provider's way out: without it the requester's credits would be locked in escrow
+                       forever if the provider can no longer do the work. *@
+                    @if (Model.IsProvider && Model.Status == GigStatus.InProgress)
+                    {
+                        <form asp-action="Withdraw" asp-route-id="@Model.Id" method="post" class="d-grid"
+                              onsubmit="return confirm('@confirmWithdraw');">
+                            <button type="submit" class="btn btn-outline-danger"><i class="bi bi-box-arrow-left"></i> @L["Withdraw from this gig"]</button>
                         </form>
                     }
 

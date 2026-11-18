@@ -14,11 +14,14 @@ public class GigSummaryViewModel
     public string? Category { get; init; }
     public string ShortDescription { get; init; } = string.Empty;
     public int Reward { get; init; }
+    public CurrencyType? Currency { get; init; }
     public GigStatus Status { get; init; }
     public string RequesterName { get; init; } = string.Empty;
     public int ApplicationCount { get; init; }
+    public int AttachmentCount { get; init; }
     public DateTime CreatedAt { get; init; }
     public bool IsMine { get; init; }
+    public bool IsBookmarked { get; init; }
 }
 
 /// <summary>Model for Views/Gig/Index.cshtml.</summary>
@@ -26,6 +29,7 @@ public class GigListViewModel
 {
     public const string ScopeOpen = "open";
     public const string ScopeMine = "mine";
+    public const string ScopeSaved = "saved";
 
     public IReadOnlyList<GigSummaryViewModel> Gigs { get; init; } = Array.Empty<GigSummaryViewModel>();
     public string? Search { get; init; }
@@ -53,11 +57,24 @@ public class CreateGigViewModel
     public string? Category { get; set; }
 
     [Range(1, 10_000, ErrorMessage = "Reward must be between 1 and 10,000 credits.")]
-    [Display(Name = "Reward (credits)")]
+    [Display(Name = "Reward")]
     public int Reward { get; set; } = 10;
+
+    /// <summary>How the reward is paid: null = credits (default), or a money wallet.
+    /// The service re-validates it; the escrow is always taken from the matching balance.</summary>
+    [Display(Name = "Pay with")]
+    public CurrencyType? Currency { get; set; }
 
     /// <summary>Shown on the form so the user knows what they can afford. Not bound from the request.</summary>
     public int AvailableCredits { get; set; }
+    public decimal AvailableTestMoney { get; set; }
+
+    /// <summary>One-time token (hidden field) that lets the server refuse a second submit of the same form.</summary>
+    public string? SubmissionToken { get; set; }
+
+    /// <summary>Optional files/images sent with the form (multipart/form-data). Validated by IAttachmentService.</summary>
+    [Display(Name = "Attachments")]
+    public List<IFormFile> Attachments { get; set; } = new();
 }
 
 /// <summary>Form model for applying to a gig.</summary>
@@ -89,6 +106,7 @@ public class GigDetailsViewModel
     public string Description { get; init; } = string.Empty;
     public string? Category { get; init; }
     public int Reward { get; init; }
+    public CurrencyType? Currency { get; init; }
     public GigStatus Status { get; init; }
     public DateTime CreatedAt { get; init; }
     public string RequesterName { get; init; } = string.Empty;
@@ -104,4 +122,42 @@ public class GigDetailsViewModel
     public IReadOnlyList<GigApplicationViewModel> Applications { get; init; } = Array.Empty<GigApplicationViewModel>();
 
     public ApplyGigViewModel ApplyForm { get; init; } = new();
+
+    public bool IsBookmarked { get; init; }
+
+    /// <summary>Files the current user may see (provider deliverables are hidden from non-participants).</summary>
+    public IReadOnlyList<AttachmentViewModel> Attachments { get; set; } = Array.Empty<AttachmentViewModel>();
+    public bool CanUpload { get; init; }
+}
+
+/// <summary>One attached file or image on the gig details page.</summary>
+public class AttachmentViewModel
+{
+    public int Id { get; init; }
+    public string FileName { get; init; } = string.Empty;
+    public long SizeBytes { get; init; }
+    public bool IsImage { get; init; }
+    public DateTime UploadedAt { get; init; }
+    public string UploaderName { get; init; } = string.Empty;
+    public bool UploadedByRequester { get; init; }
+    public bool CanDelete { get; init; }
+
+    public string SizeForDisplay => SizeBytes switch
+    {
+        < 1024 => $"{SizeBytes} B",
+        < 1024 * 1024 => $"{SizeBytes / 1024.0:0.#} KB",
+        _ => $"{SizeBytes / (1024.0 * 1024):0.#} MB"
+    };
+
+    /// <summary>Bootstrap icon for the file type.</summary>
+    public string Icon => System.IO.Path.GetExtension(FileName).ToLowerInvariant() switch
+    {
+        ".pdf" => "bi-file-earmark-pdf",
+        ".docx" => "bi-file-earmark-word",
+        ".xlsx" => "bi-file-earmark-excel",
+        ".pptx" => "bi-file-earmark-ppt",
+        ".zip" => "bi-file-earmark-zip",
+        ".txt" => "bi-file-earmark-text",
+        _ => IsImage ? "bi-file-earmark-image" : "bi-file-earmark"
+    };
 }
